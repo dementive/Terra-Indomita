@@ -44,6 +44,7 @@ flavor_maurya.1 = {		#Chandragupta kills himself and Bindusara becomes ruler
             }
             else_if = {
                 limit = { 
+                    has_global_variable = acting_as_ashoka
                     global_var:acting_as_ashoka = {
                         is_alive = no
                     }
@@ -71,8 +72,11 @@ flavor_maurya.1 = {		#Chandragupta kills himself and Bindusara becomes ruler
                         death_reason = death_ritual_sallekhana
                     }
                 }
-                c:MRY= {
-                    set_as_ruler = global_var:acting_as_ashoka
+                if = {
+                    limit = { has_global_variable = acting_as_ashoka }
+                    c:MRY= {
+                        set_as_ruler = global_var:acting_as_ashoka
+                    }
                 }
                 set_variable = bindusara_is_a_shithead  #bindusara died early somehow 
             }
@@ -87,8 +91,11 @@ flavor_maurya.1 = {		#Chandragupta kills himself and Bindusara becomes ruler
                         death_reason = death_ritual_sallekhana
                     }
                 }
-                c:MRY= {
-                    set_as_ruler = global_var:acting_as_ashoka
+                if = {
+                    limit = { has_global_variable = acting_as_ashoka }
+                    c:MRY= {
+                        set_as_ruler = global_var:acting_as_ashoka
+                    }
                 }
                 set_variable = bindusara_is_a_shithead  #bindusara died early somehow            
             }
@@ -320,6 +327,7 @@ flavor_maurya.5 = {		#The death of Bindusara
 
     trigger = {	#Bindusara is alive and Ashoka is 18
     	tag = MRY
+    	has_global_variable = acting_as_ashoka
     	char:65 = {
     		is_alive = yes
     	}
@@ -347,6 +355,7 @@ flavor_maurya.5 = {		#The death of Bindusara
 		}
         if = {
             limit = {
+                has_global_variable = acting_as_ashoka
                 global_var:acting_as_ashoka = {
                     is_alive = no
                 } 
@@ -373,6 +382,7 @@ flavor_maurya.5 = {		#The death of Bindusara
         else = {
             if = {  #This shouldn't happen but is here just in case something goes wrong and ashoka isn't the primary heir
                 limit = {
+                    has_global_variable = acting_as_ashoka
                     char:273 = {
                         is_alive = yes
                         OR = {
@@ -387,6 +397,7 @@ flavor_maurya.5 = {		#The death of Bindusara
             }
             else_if = {    #This shouldn't happen either
                 limit = {
+                    has_global_variable = acting_as_ashoka
                     global_var:acting_as_ashoka = {
                         OR = {
                             is_ruler = no
@@ -503,15 +514,18 @@ flavor_maurya.5 = {		#The death of Bindusara
                 region:madhyadesa_region = { formable_region_province_effect = yes }
                 region:pracya_region = { formable_region_province_effect = yes }
                 #effect players get in the missions
-                global_var:acting_as_ashoka = {
-                    if = {
-                        limit = { has_trait = cruel }
-                        remove_trait = cruel
-                        force_add_trait = just								
-                    }
-                    add_character_modifier = {
-                        name = ashoka_the_great
-                        duration = -1	
+                if = {
+                    limit = { has_global_variable = acting_as_ashoka }
+                    global_var:acting_as_ashoka = {
+                        if = {
+                            limit = { has_trait = cruel }
+                            remove_trait = cruel
+                            force_add_trait = just								
+                        }
+                        add_character_modifier = {
+                            name = ashoka_the_great
+                            duration = -1	
+                        }
                     }
                 }
 				every_ownable_province = {
@@ -575,9 +589,13 @@ flavor_maurya.6 = {		#Ashoka is Dead!
         NOT = { has_global_variable = mauryan_collapse_game_rule }
         NOT = { has_global_variable = maurya_collapse_happened }
         tag = MRY
+        has_global_variable = acting_as_ashoka
         OR = {
-            global_var:acting_as_ashoka = {
-                is_alive = no
+            AND = {
+                has_global_variable = acting_as_ashoka
+                global_var:acting_as_ashoka = {
+                    is_alive = no
+                }
             }
             AND = {
                 is_ai = yes

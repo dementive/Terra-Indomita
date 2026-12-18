@@ -11,6 +11,7 @@
     potential = {
     	is_ai = no
     	tag = MRY
+    	has_global_variable = acting_as_ashoka
     	global_var:acting_as_ashoka = {
  	  		is_ruler = yes
     		is_alive = yes
@@ -21,10 +22,13 @@
     abort = {
 		OR = {
 			ai_mission_back_out_trigger = yes
-			global_var:acting_as_ashoka = {
-				OR = {
-					is_ruler = no
-					is_alive = no
+			AND = {
+				has_global_variable = acting_as_ashoka
+				global_var:acting_as_ashoka = {
+					OR = {
+						is_ruler = no
+						is_alive = no
+					}
 				}
 			}
 		}
@@ -54,6 +58,7 @@
 		#duration = 60
 		
 		allow = {
+			has_global_variable = acting_as_ashoka
 			global_var:acting_as_ashoka = {
 				wealth >= 1000
 				trigger_if = {
@@ -81,19 +86,22 @@
 		}
 
 		on_completion = {
-			global_var:acting_as_ashoka = {
-				if = {
-					limit = { has_trait = cruel }
-					remove_trait = cruel
-					force_add_trait = just								
+			if = {
+				limit = { has_global_variable = acting_as_ashoka }
+				global_var:acting_as_ashoka = {
+					if = {
+						limit = { has_trait = cruel }
+						remove_trait = cruel
+						force_add_trait = just								
+					}
+					remove_character_modifier = ashoka_the_terrible	
+					add_character_modifier = {
+						name = ashoka_the_great
+						duration = -1	
+					}
+					add_gold = -1000				
 				}
-				remove_character_modifier = ashoka_the_terrible	
-				add_character_modifier = {
-					name = ashoka_the_great
-					duration = -1	
-				}
-				add_gold = -1000				
-			}	
+			}
 			trigger_event = { id = me_maurya_collapse.2 }
 		}
 	}
@@ -137,15 +145,19 @@
 		icon = "task_political"
 
 		allow = {
+			has_global_variable = acting_as_ashoka
 			global_var:acting_as_ashoka = {
 				has_character_modifier = ashoka_the_terrible
 			}
 		}
 
 		on_completion = {
-			global_var:acting_as_ashoka = {
-				add_corruption = 10
-				add_popularity = -10
+			if = {
+				limit = { has_global_variable = acting_as_ashoka }
+				global_var:acting_as_ashoka = {
+					add_corruption = 10
+					add_popularity = -10
+				}
 			}
 			trigger_event = { id = me_maurya_collapse.3 }
 		}

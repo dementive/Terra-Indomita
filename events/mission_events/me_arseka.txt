@@ -200,10 +200,19 @@ me_arseka.0103 = {
     option = {
         custom_tooltip = me_arseka_0103_war.tt
         name = "me_arseka_0103.b"
-        declare_war_with_wargoal = {
-            war_goal = conquer_wargoal
-            province = c:EDT.capital_scope
-            target = c:EDT
+        if = {
+            limit = {
+                NOT = {
+                    any_current_war = {
+                        any_war_participant = { tag = EDT }
+                    }
+                }
+            }
+            declare_war_with_wargoal = {
+                war_goal = conquer_wargoal
+                province = c:EDT.capital_scope
+                target = c:EDT
+            }
         }
     }     
 }
@@ -232,10 +241,19 @@ me_arseka.0104 = {
     option = {
         name = "me_arseka_0104.a"
         custom_tooltip = me_arseka_0104.tt
-        declare_war_with_wargoal = {
-            war_goal = conquer_wargoal
-            province = c:EDT.capital_scope
-            target = c:EDT
+        if = {
+            limit = {
+                NOT = {
+                    any_current_war = {
+                        any_war_participant = { tag = EDT }
+                    }
+                }
+            }
+            declare_war_with_wargoal = {
+                war_goal = conquer_wargoal
+                province = c:EDT.capital_scope
+                target = c:EDT
+            }
         }
     }     
 }

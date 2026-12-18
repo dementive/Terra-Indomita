@@ -259,7 +259,13 @@ me_lanka.6 = {  #Dharmashoka
         name = me_lanka_6.a
         add_treasury = -100
         current_ruler = {
-            add_friend = global_var:acting_as_ashoka
+            if = {
+                limit = {
+                    has_global_variable = acting_as_ashoka
+                    global_var:acting_as_ashoka = { is_alive = yes }
+                }
+                add_friend = global_var:acting_as_ashoka
+            }
             set_character_religion = buddhism
         }
     }
@@ -268,7 +274,13 @@ me_lanka.6 = {  #Dharmashoka
         name = me_lanka_6.b
         add_political_influence = -25
         current_ruler = {
-            add_friend = global_var:acting_as_ashoka
+            if = {
+                limit = {
+                    has_global_variable = acting_as_ashoka
+                    global_var:acting_as_ashoka = { is_alive = yes }
+                }
+                add_friend = global_var:acting_as_ashoka
+            }
             set_character_religion = buddhism
         }
     }    

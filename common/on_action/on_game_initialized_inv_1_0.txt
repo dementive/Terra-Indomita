@@ -2,9 +2,23 @@
 
 	on_actions = {
 		fix_succession_on_action
+		COL_on_game_initialized
+		inv_te_on_game_initialized
+		AGE_on_init
 	}
 
 	events = {
+		### Legacy/vanilla startup events (from the removed duplicate block in 00_specific_from_code.txt)
+		syr_flavour.1
+		flavor_sel.1
+		startup_events.1
+		startup_events.2
+		startup_events.7
+		startup_events.8
+		tutorial.1
+		dhe_dde_pyrrhus.24
+		flavor_egy.8
+		dhe_heraclea_pontica.1
 		###Spartan Diarchy
 		special_spartan_event.1
 
@@ -139,6 +153,41 @@
 		me_messapia.100
 		# Kios
 		pontus_startup.1
+
+		### Terra-Indomita / COL startup (merged from on_game_init_TI.txt)
+		#credits
+		startup_event.1
+
+		#Chinese Bloodlines
+		indomita_bloodlines_startup.32
+		indomita_bloodlines_startup.33
+		indomita_bloodlines_startup.34
+		indomita_bloodlines_startup.36
+		indomita_bloodlines_startup.37
+		indomita_bloodlines_startup.38
+		indomita_bloodlines_startup.39
+		indomita_bloodlines_startup.40
+		indomita_bloodlines_startup.41
+		indomita_bloodlines_startup.42
+		indomita_bloodlines_startup.43
+		indomita_bloodlines_startup.44
+		indomita_bloodlines_startup.45
+		indomita_bloodlines_startup.46
+		indomita_bloodlines_startup.47
+		indomita_bloodlines_startup.48
+		indomita_bloodlines_startup.49
+		indomita_bloodlines_startup.50
+		indomita_bloodlines_startup.51
+		indomita_bloodlines_startup.52
+		chinese_flavor.5
+		dhe_zou_ti.1 #Mencius event for Zou
+		dhe_zou_ti.3 #Xu Xing event for Teng
+
+		#Indochina Startup Events
+		me_thaton.1000 # 3 Mon Kingdoms Event
+
+		#Japan Startup Events
+		japan_startup.1
 	}
 
 	effect = {
@@ -187,7 +236,7 @@
 				add_rival = c:MAC.current_ruler
 				add_friend = char:71
 			}
-			char:97 = {
+			char:228 = {
 				add_friend = char:38
 			}
 			char:190 = {#Antigonus II Gonatas
@@ -372,7 +421,7 @@
 			}
 		}
 		if = {
-			limit = { tag = MIT }
+			limit = { OR = { tag = MIT tag = KIO } }
 			set_variable = kios_start_flag #achievement
 		}
 		if = {

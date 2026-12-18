@@ -169,9 +169,15 @@ tylos_missions = {
                 hidden:p:7202 = {
                     has_building = theathre_building
                 }
-                job_holder:office_pontifex = {
-                    loyalty >= 70
-                    corruption <= 5
+                trigger_if = {
+                    limit = { exists = job_holder:office_pontifex }
+                    job_holder:office_pontifex = {
+                        loyalty >= 70
+                        corruption <= 5
+                    }
+                }
+                trigger_else = {
+                    always = no
                 }
                 treasury >= 100
                 manpower >= 15
@@ -631,11 +637,18 @@ tylos_missions = {
             num_of_ships >= 50
             trigger_if = {
                 limit = { is_republic = yes }
-                job_holder:office_tribune_of_the_soldiers = {
-                    loyalty >= 65
-                    corruption <= 15
-                    martial >= 9
+                trigger_if = {
+                    limit = { exists = job_holder:office_tribune_of_the_soldiers }
+                    job_holder:office_tribune_of_the_soldiers = {
+                        loyalty >= 65
+                        corruption <= 15
+                        martial >= 9
+                    }
                 }
+                trigger_else = {
+                    always = no
+                }
+                
             }
             invention = pirate_spawn_chance_inv_1
     	}
@@ -1186,10 +1199,16 @@ tylos_missions = {
             hidden:p:964.owner = {
                 opinion = { target = root value >= 75 }
             }
-            job_holder:office_praetor = {
-                loyalty >= 65
-                corruption <= 15
-                charisma >= 8
+            trigger_if = {
+                limit = { exists = job_holder:office_praetor }
+                job_holder:office_praetor = {
+                    loyalty >= 65
+                    corruption <= 15
+                    charisma >= 8
+                }
+            }
+            trigger_else = {
+                always = no
             }
             diplomatic_stance = trading_stance
         }

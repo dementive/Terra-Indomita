@@ -107,22 +107,46 @@
                     owns_or_subject_owns_area = area:arran_area
                 }
                 AND = {
-                    hidden:p:1612.state.governor_or_ruler = {
-                        is_friend = root.current_ruler
+                    hidden:p:1612 = {
+                        exists = state
+                        state = {
+                            exists = governor_or_ruler
+                            governor_or_ruler = {
+                                is_friend = root.current_ruler
+                            }
+                        }
                     }
-                    p:1612.state.governor_or_ruler = {
-                        loyalty <= 33
+                    p:1612 = {
+                        exists = state
+                        state = {
+                            exists = governor_or_ruler
+                            governor_or_ruler = {
+                                loyalty <= 33
+                            }
+                        }
                     }
                 }
             }
             OR = {
                 owns_or_subject_owns_area = area:artshak_area
                 AND = {
-                    hidden:p:1667.state.governor_or_ruler = {
-                        is_friend = root.current_ruler
+                    hidden:p:1667 = {
+                        exists = state
+                        state = {
+                            exists = governor_or_ruler
+                            governor_or_ruler = {
+                                is_friend = root.current_ruler
+                            }
+                        }
                     }
-                    p:1667.state.governor_or_ruler = {
-                        loyalty <= 33
+                    p:1667 = {
+                        exists = state
+                        state = {
+                            exists = governor_or_ruler
+                            governor_or_ruler = {
+                                loyalty <= 33
+                            }
+                        }
                     }
                 }
             }
@@ -1219,7 +1243,7 @@
                 has_no_ongoing_construction = yes
             }
             political_influence >= 50 
-            invention = subject_opinions_inv_1
+            invention = subject_opinions_inv_3
             oratory_tech >= 8
         }
 

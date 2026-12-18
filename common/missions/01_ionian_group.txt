@@ -203,37 +203,85 @@
         icon = "task_conquest"
 
 		allow = {
-            job_holder:office_praetor = {
-                corruption < 5
-                loyalty >= 66
+            trigger_if = {
+                limit = { exists = job_holder:office_praetor }
+                job_holder:office_praetor = {
+                    corruption < 5
+                    loyalty >= 66
+                }
             }
-            job_holder:office_pontifex = {
-                corruption < 5
-                loyalty >= 66
+            trigger_else = {
+                always = no
             }
-            job_holder:office_censor = {
-                corruption < 5
-                loyalty >= 66
+            trigger_if = {
+                limit = { exists = job_holder:office_pontifex }
+                job_holder:office_pontifex = {
+                    corruption < 5
+                    loyalty >= 66
+                }
             }
-            job_holder:office_tribune_of_the_soldiers = {
-                corruption < 5
-                loyalty >= 66
+            trigger_else = {
+                always = no
             }
-            job_holder:office_plebeian_aedile = {
-                corruption < 5
-                loyalty >= 66
+            trigger_if = {
+                limit = { exists = job_holder:office_censor }
+                job_holder:office_censor = {
+                    corruption < 5
+                    loyalty >= 66
+                }
             }
-            job_holder:office_augur = {
-                corruption < 5
-                loyalty >= 66
+            trigger_else = {
+                always = no
             }
-            job_holder:office_republic_physician = {
-                corruption < 5
-                loyalty >= 66
+            trigger_if = {
+                limit = { exists = job_holder:office_tribune_of_the_soldiers }
+                job_holder:office_tribune_of_the_soldiers = {
+                    corruption < 5
+                    loyalty >= 66
+                }
             }
-            job_holder:office_tribune_of_the_treasury = {
-                corruption < 5
-                loyalty >= 66
+            trigger_else = {
+                always = no
+            }
+            trigger_if = {
+                limit = { exists = job_holder:office_plebeian_aedile }
+                job_holder:office_plebeian_aedile = {
+                    corruption < 5
+                    loyalty >= 66
+                }
+            }
+            trigger_else = {
+                always = no
+            }
+            trigger_if = {
+                limit = { exists = job_holder:office_augur }
+                job_holder:office_augur = {
+                    corruption < 5
+                    loyalty >= 66
+                }
+            }
+            trigger_else = {
+                always = no
+            }
+            trigger_if = {
+                limit = { exists = job_holder:office_republic_physician }
+                job_holder:office_republic_physician = {
+                    corruption < 5
+                    loyalty >= 66
+                }
+            }
+            trigger_else = {
+                always = no
+            }
+            trigger_if = {
+                limit = { exists = job_holder:office_tribune_of_the_treasury }
+                job_holder:office_tribune_of_the_treasury = {
+                    corruption < 5
+                    loyalty >= 66
+                }
+            }
+            trigger_else = {
+                always = no
             }
         }
 

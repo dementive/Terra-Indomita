@@ -1341,14 +1341,16 @@
 	}
 	fate_of_kosala = {
 		potential = {
-			any_country = {
-				tag = KSV
-				is_subject_of = root
-				NOT = { religion = buddhism }
-			}
+			# Cheap checks first, and look Kosala up by tag: an any_country loop here ran
+			# for every country every month (IRSE experiment 25).
 			NOR = {
 				has_variable = fate_of_kosala_decided
 				has_variable = status_quo_kossala
+			}
+			exists = c:KSV
+			c:KSV = {
+				is_subject_of = root
+				NOT = { religion = buddhism }
 			}
 		}
 		allow = {

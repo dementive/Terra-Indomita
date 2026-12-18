@@ -15,6 +15,7 @@ flavor_cilicia.1 = {                   # Priests of the Pedias
         name = "flavor_cilicia.1.a" # 
         custom_tooltip = flavor_cilicia.1.at
         c:CAS = {
+            save_scope_as = upper_cilicia
             change_country_name = "UPPER_CILICIA_NAME"
             hidden_effect = {
                 change_country_adjective = "UPPER_CILICIA_ADJECTIVE"
@@ -49,40 +50,43 @@ flavor_cilicia.1 = {                   # Priests of the Pedias
                     }
                     owned_or_subject_owned = ROOT
                 }
-                set_conquered_by = c:CAS
+                set_conquered_by = scope:upper_cilicia
             }
         }
-        c:CAS.overlord = {
-            hidden_effect = {
-                release_subject = c:CAS
-            }
-            if = {
-                limit = {
-                    country_culture_group = anatolian
+        if = {
+            limit = { exists = scope:upper_cilicia.overlord }
+            scope:upper_cilicia.overlord = {
+                hidden_effect = {
+                    release_subject = scope:upper_cilicia
                 }
-                make_subject = {
-                    target = c:CAS
-                    type = feudatory
-                }
-            }
-            else_if = {
-                limit = {
-                    OR = {
-                        religion = roman_pantheon
-                        primary_culture = macedonian
-                        is_tradition_tree_allowed = persian_philosophy #Persians and East Levantines
-                        is_tradition_tree_allowed = anatolian_philosophy #Anatolians and Caucasians
+                if = {
+                    limit = {
+                        country_culture_group = anatolian
+                    }
+                    make_subject = {
+                        target = scope:upper_cilicia
+                        type = feudatory
                     }
                 }
-                make_subject = {
-                    target = c:CAS
-                    type = satrapy
+                else_if = {
+                    limit = {
+                        OR = {
+                            religion = roman_pantheon
+                            primary_culture = macedonian
+                            is_tradition_tree_allowed = persian_philosophy #Persians and East Levantines
+                            is_tradition_tree_allowed = anatolian_philosophy #Anatolians and Caucasians
+                        }
+                    }
+                    make_subject = {
+                        target = scope:upper_cilicia
+                        type = satrapy
+                    }
                 }
-            }
-            else = {
-                make_subject = {
-                    target = c:CAS
-                    type = client_state
+                else = {
+                    make_subject = {
+                        target = scope:upper_cilicia
+                        type = client_state
+                    }
                 }
             }
         }
@@ -98,6 +102,7 @@ flavor_cilicia.1 = {                   # Priests of the Pedias
             }
         }
         c:CAS = {
+            save_scope_as = upper_cilicia
           #  change_country_name = "UPPER_CILICIA_NAME"
            hidden_effect = {
             #    change_country_adjective = "UPPER_CILICIA_ADJECTIVE"
@@ -132,7 +137,7 @@ flavor_cilicia.1 = {                   # Priests of the Pedias
                     }
                    owned_or_subject_owned = ROOT
                 }
-                set_conquered_by = c:CAS
+                set_conquered_by = scope:upper_cilicia
             }
         }
 

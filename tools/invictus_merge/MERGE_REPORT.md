@@ -163,7 +163,7 @@ Both builds loaded the game; `error.log` from each run was compared with `errorl
   - *(Fixed in section 8.)* **Hundred Schools deities fail to load.** `setup/main/deities/01_hundredschools.txt` fails to parse ("Unexpected token ﻿deity_manager"), so `deity:omen_suntzu` and `omen_confucius` don't resolve in TI's Chinese missions.
   - **Family lookups fail.** 113 failures before the merge, 98 after. TI reused Invictus family IDs: 10, 46, 47 and 304 were renamed, 82, 91–93 and 500 deleted, and TI's Chinese royal families sit on 1000–1006, which Invictus uses for its Galatian families. So `c:SPA.fam:Eurypontid`, `c:PAP.fam:Pylaemenid`, the Galatian families and others resolve to nothing.
   - *(Fixed in section 8.)* **`cchinese_administration_laws`** is a typo in `02_countries.txt`.
-  - **Two engine assertions,** `TagID < TAG_LIMIT` and `nIndex > -1`.
+  - **Two engine assertions,** `TagID < NDefines::NGame::TAG_LIMIT` and `IsSynchronizedAI()`.
 - **"Invalid Deity" messages for the new Invictus countries KOR, KOM, ZEL and MAN.** *(Fixed in section 9.)*
 
 ## Left as is
@@ -240,21 +240,11 @@ Source: `error.log` from a played session, compared with a boot of Invictus 1.12
 - Fixed two broken lines in `replace/laws_l_english.yml`.
 - Fixed 7 invalid GUI anchors (`top|center` → `top|hcenter`).
 
-**Still open**
-- **Invictus's Roman and Carthaginian senate objectives** enact laws TI replaced (`lex_calpurnia`, `no_laws_on_corruption`, `republican_citizen_car_2` and others), so they silently do nothing. Mapping them onto TI's law groups is a design decision.
-- **19 inventions TI removed in its 2024 tree rework still gate Invictus features.** Examples:
-  - `recruit_mercenary_inv` (the bribe-mercenary button);
-  - `intervene_inv` (offer protection);
-  - 5 great-work effects;
-  - Paphlagonian and Thracian mission rewards.
-
-  The full list is tiger's `missing-item` errors under `common/inventions`.
-- ~~"Invalid Deity" for KOR, KOM, ZEL and MAN~~ Fixed in section 9.
-- **12 `study_*_ways_of_war` decisions** are defined in both `TI_military_traditions.txt` and `integrated_culture_decisions_inv.txt`, and Invictus's copy wins. The two versions differ only in an AI exemption and a wider Persian culture check.
-- **Unwritten TI events** referenced by missions: `me_chinese_empire.1103/1104`, `me_honshu.30`, `me_louland.18`, `me_sapmi.1300`, `me_yue_state.1200`.
-- `iranian_influence` is never set, so the Persian tree's branch for it can't be met.
+**Still open (after the follow-up hardening pass)**
+- **Rare investment-event state-scope errors.** A 5-year headless run still hit 1-3 `events/state_improvement.txt` errors where a scheduled investment event's saved state target was already invalid (`State NOT VALID [0]`). The same path can hit the vanilla AI investment events (`.1`-`.4`) as well as TI's administration/manpower/academic/civ events (`.19`/`.21`/`.23`/`.25`), so it is an engine/timing issue in the investment flow rather than one broken button; left unchanged to preserve the AI investment behaviour.
+- **Harmless log noise.** The error log still contains the vanilla duplicate `food_percentage` trigger token, 36 "variable set but never used" warnings (achievement/unlock/tradition flags), `dlc` supported-version noise, two engine assertions, one invalid great-work material, and two headless-only `pth_dhe_govslider_loc`/`parthia_dhe_1_loc` custom-loc warnings (the Parthia decision description evaluates `Player.MakeScope`; in a real player session the player country is valid).
 - 8 impassable provinces log missing city locators (5278, 5299, 5380, 5970, 5971, 5981, 7296, 7801). This is harmless.
-
+- **Roman/Carthaginian senate objectives** were mapped onto TI's replacement laws in the earlier error-log commit `85d87be37`; no longer open.
 ## 9. Headless AI play test (`headless_test.py`)
 `imperator.exe -nographics -handsoff` lets the AI play 10 game years with no window. TI and Invictus 1.12 were each run this way, and the error logs compared with line numbers ignored. All 7 checks in `headless/ti_checks.txt` passed: Hundred Schools and Nabataean deities exist, Wei has its law, and KOR, KOM, ZEL and MAN exist with cities. Fixed from the TI-only errors; a second 10-year run confirmed each is gone (TI-only errors 549 → 382, the rest varying with what the AI does):
 - **Pantheons of KOR, KOM, ZEL and MAN.** TI countries have 6 pantheon slots (adding justice and wisdom); these 4 came from Invictus with 4 gods each. The game filled the empty slots with random gods that failed their checks. Added: Corinth Hades and Athena; Comana Sipylene and Berecyntia; Zela Haurvatat and Ameretat; Anabura Kakasbos and Cybele. All 47 pantheons now have one god per category.
@@ -264,9 +254,9 @@ Source: `error.log` from a played session, compared with a boot of Invictus 1.12
 
 Left alone, because the code is identical to Invictus and only the game state differs:
 - the Diadochi Caria event releasing countries that aren't PRY subjects;
-- praetor checks in the Tylos and Ionian missions;
+- (The Tylos and Ionian praetor checks were later guarded in section 10 so they no longer log context-switch errors.)
 - the Albania mission's Tplis governor check;
-- the Dahae belligerency variable.
+- the Dahae belligerency variable (later guarded against unset variables in section 10).
 
 ## Upstream (Invictus) bugs found
 These are worth reporting to Invictus. They're fixed in TI but still present in 1.12.0.1:
@@ -275,3 +265,50 @@ These are worth reporting to Invictus. They're fixed in TI but still present in 
 - In `antigonid_missions_events_l_english.yml`, the Eumenes reference uses 408 (now Diotimos); he is 431.
 - `me_epirus_2_magna.txt` triggers `me_epirus_2_magna.333` five times, and `revolt_events_inv.txt` triggers `revolt_events.4`. Neither event exists.
 - `me_diadochi_empire.txt` references province 9768, and `me_patauion_02.txt` province 33595. Neither exists in Invictus.
+
+## 10. Release-hardening follow-up
+
+Applied after the original merge report, preferring fixes that keep behaviour unchanged when the relevant variable/scope is present:
+
+**Script safety and runtime errors**
+- Guarded every unguarded `global_var:acting_as_ashoka` dereference with `has_global_variable = acting_as_ashoka` (`common/missions/02_lankan_missions.txt`, `02_mauryan_missions_01_prevention.txt`, `common/on_action/on_character_death_inv.txt`, `common/wargoals/00_default_inv.txt`, `events/flavor_maurya.txt`, `events/mission_events/me_lanka.txt`, `me_maurya.txt`).
+- Consolidated the five `on_game_initialized` blocks into the single canonical block in `common/on_action/on_game_initialized_inv_1_0.txt` (keeps the winning effect and now contains the full union: 4 `on_actions` and 139 startup events, including the 10 vanilla/legacy events from `00_specific_from_code.txt`; duplicate blocks removed from `00_specific_from_code.txt`, `AGE_pulses.txt`, `on_game_init_TI.txt` and `inv_te_specific_from_code.txt`).
+- Guarded the remaining `global_var:acting_as_ashoka` portrait references in `events/flavor_maurya.txt` (`flavor_maurya.5`/`.6` triggers) and `events/mission_events/me_maurya.txt` (`me_maurya_collapse.5` trigger), and added `is_alive = yes` to the `add_friend = global_var:acting_as_ashoka` checks in `events/mission_events/me_lanka.txt`.
+- `common/scripted_guis/AGE_sguis.txt`: `check_age_objectives` now calls `init_ages_variables` when `hellenic_obj_one` is missing, avoiding unset-variable errors before the monthly pulse/on_game_init.
+- Guarded `job_holder:office_praetor` scope switches in `01_ionian_group.txt` and `02_tylos_missions.txt` with `exists = job_holder:...` + `trigger_if`/`trigger_else = { always = no }`.
+- Removed dead checks for variables whose source inventions were deleted: `archimedes_notebook` (three `allow` branches in `00_martial_inventions.txt`, leaving `tag = SYR`) and `improved_naval_siege` (`capture_port.txt`, `port_assault.txt`, keeping the previous else values). Removed the dead `civic_foreign_2b` line in `06_integration.txt`.
+- Rare event-scope guards: `flavor_cilicia.1` saves the renamed country scope before `change_country_tag` and uses it in the overlord/`set_conquered_by` blocks; `dhe_achaean_league.4` drops a duplicate `make_subject` and guards it with `is_subject = no`, `.5.b` is hidden when the old overlord already shares a war with the former subject; `me_arseka.0103.b`/`.0104.a` skip `declare_war_with_wargoal` when EDT is already a war participant; `ip_monarchy.66` guards `exists = governor`; `05_jomon_ezo_missions.txt` task 10 checks `exists = state` before `state_improvement_military_trigger`; `01_albania_mission.txt` guards the p:1612/p:1667 `state.governor_or_ruler` chains; `00_aaa_pth_dahae_belligerency.txt` checks `has_variable = dahae_belligerency_var`; `me_carthage_invasion.txt` skips `set_owned_by` when the province already has that owner.
+- Added `events/influence.txt` as a vanilla override guarding the `influence.6` `after` `set_home_country` with `is_alive = yes` (the sell-into-slavery death option killed the target first).
+
+**Events, decisions, missions, localization**
+- `me_chinese_empire.txt` 1000->1001->1002->1003->1004 chain triggers fixed from 1101-1104; `me_hcp_02.01/.02` typos -> `me_hcp_02.1/.2`; Epirus `.333` triggers replaced with the upstream `end_truce`/`add_to_war` fix (matching Invictus `a0ae7d035`); stale `revolt_events.4` triggers removed; dangling `me_sapmi.1300` and `me_honshu.30` triggers removed; `me_louland.18` and `me_yue_state.1200` events added with localization (matching their mission tooltips).
+- Removed 11 duplicate TI `study_*_ways_of_war` decisions where Invictus wins; renamed TI's steppe decision to `study_eastern_steppe_ways_of_war` (it uses `eastern_steppe_influence`); added missing localization for 13 TI-only study decisions (26 keys).
+- `ti13_persian.txt`: removed the dead `trigger_else_if` checking never-set `iranian_influence` and changed `has_variable = iranian_influence` to `persian_influence`.
+- Added 11 missing invention loc names/descriptions to `localization/replace/ti_inventions_l_english.yml` and renamed the `egyptian_irrigation` definition to `egyptian_irrigation_inv` to match its existing loc key.
+
+**Removed-invention remapping**
+- `gw_effect_martial_education_inv` -> `global_cohort_recruit_speed_inv`; `gw_effect_finesse_education_inv` -> `research_points_modifier_inv_3`; `gw_effect_charisma_education_inv` -> `relation_inv_3`; `gw_effect_slave_work_inv` -> `global_slaves_output_inv_3`; `gw_effect_culture_expansion_inv` -> `citizen_promotion_cost_modifier_inv`; `agressive_expansion_impact_inv_2` -> `agressive_expansion_impact_inv_3`; `global_defensive_inv_2` -> `global_defensive_inv_3` (great-work gates + Gordyene mission).
+- `archimedes_death_ray_inv` -> `archimedes_ray_inv` (`port_assault.txt`); `freemen_promotion_cost_modifier_inv` -> `global_slaves_output_inv_4` (`12_slaves.txt`); `intervene_inv` -> `tribute_income_modifier_inv_1` (`offer_protection.txt`); `recruit_mercenary_inv` -> `always = no # TI has no recruit_mercenary_inv` (`bribe_mercenary_button.txt`, consistent with earlier post-merge fixes).
+- `subject_opinions_inv_1` -> `subject_opinions_inv_3` (Albania task 19); `global_monthly_state_loyalty_inv` -> `monthly_governor_wage_inv` (Colchis/Iberia, plus `reduced_governor_tt` text); `heavy_cavalry_discipline_inv` -> `saddle_inv` (Tasm task 9); `pirate_spawn_chance_inv_2` -> `navy_movement_speed_inv` (Etruria task 14, plus `tacking_invention_tt` text); `paphlagonian_rock_cut_tombs_inv` -> `stability_inv_3` and `paphlagonian_lion_guards_inv` -> `omen_power_inv_4` (Paphlagonia task 12); `thracian_metalworking_inv` -> `illyrian_fishing_nets_inv` (Thracian smithy decision).
+
+**Static and release-readiness sweep**
+- Fixed the missing closing brace in `setup/main/deities/01_natic.txt` (all `.txt` files now balance), the Ateste tooltip's nonexistent `p:33595` -> `p:3595` in `me_patauion_02.30`, and the Kyinda event's `goto_location` from impassable `p:9768` -> `p:7968` in `me_diadochi_empire_events.315`.
+- Replaced removed `sarmatia_europea_region` with its TI successor `scythia_region` in the three Mithridates arrival/Pergamon effects in `common/scripted_effects/00_event_effects.txt` (all nine vanilla areas moved to `scythia_region`).
+- Sweep results: every `.txt` balances brackets; all localization files have BOM; `check_integrity.py` reports 0 undefined provinces and no live undefined areas/regions (only commented-out `troas_area`/`owari_area`/`tsuma_area` and `libya_region` references, plus dynamic `PREV`/`owner` false positives, remain); static scan finds 0 live `trigger_event` references to undefined events.
+
+**Second-review additions**
+- Restored the correct Mithridates character scope in `on_game_initialized` (`char:97` -> `char:228`, Mithridates Ktistes) and allowed the `kios_start_flag` achievement/Form Pontus flag to be set for both `MIT` and TI's playable `KIO`.
+- Removed remaining references to deleted/undefined laws: dropped the impossible `formalized_industry_law_tribal` requirement from the Scythia Greek-stance mission task 6 (which made its finale unreachable), removed the dead `formalized_industry_law_tribal` branch in `BUI_slaves_needed.txt`, the always-true `personal_loyalty_law` term in `ach_tribal_concord`, and the dead `domestic_law_4`/`qin_harsh_punishment` governor-policy AI modifier.
+
+**Third-review additions**
+- Removed the remaining dead study decisions from `culture_decisions/integrated_culture_decisions_inv.txt` (`study_afro_arabian_ways_of_war` and `study_steppe_ways_of_war`): both set influence variables no TI military tradition consumes, and they duplicated working TI study decisions. Every remaining study decision's influence variable is consumed by a TI tradition (or is TI's own `study_diadochi_ways_of_war`).
+- Guarded the two remaining unguarded `governor` scope switches and the event trigger/portrait selection in `ip_monarchy.66` (`events/internal_politics_monarchy.txt`), and guarded the vacant `office_pontifex`/`office_tribune_of_the_soldiers` checks in Tylos tasks 3 and 13 (`common/missions/02_tylos_missions.txt`).
+- Added `trigger_else = { always = no }` to all five `scope:italiote_threat_scope` `trigger_if` limits in `me_epirus_2_magna.txt` (including the pre-existing block at `.33`), so an unset threat scope can no longer fall through to an invalid `end_truce`.
+
+**Fifth-review additions**
+- Filled `me_louland_18_desc`/`me_louland_18.a` in `localization/english/missions/loulan_missions_l_english.yml` so the new Loulan task-18 completion event no longer shows a blank description and option.
+- Confirmed `events/influence.txt` differs from installed vanilla `events/influence.txt` only in the intended `influence.6` `is_alive = yes` guard, `tutorial.1` exists in vanilla `events/tutorial.txt`, and the two 1-year engine assertions are `TagID < NDefines::NGame::TAG_LIMIT` and `IsSynchronizedAI()`.
+
+**Verification**
+- Final 1-year headless run after all edits: 45 error-log entries, all pre-existing benign noise (2 `food_percentage` duplicate-token lines, 5 `dlc` lines, 36 set-but-never-used variable warnings, 2 engine assertions, 1 invalid material). All 9 scripted checks passed. Re-verified after the static sweep (`ti_release_1y`): identical 45 entries and all 9 checks pass.
+- 5-year headless run (`ti_final_5y`): 50 entries, all 9 checks passed. Zero acting_as_ashoka, AGE_sguis, praetor, stale used-variable, dangling-invention, unwritten-event or fixed event-scope errors; remaining are the benign items above, 2 headless-only Parthia loc warnings, and 3 rare `state_improvement.txt` state-scope events listed under Still open. `me_carthage_invasion.txt` was guarded after that run and a follow-up 1-year run re-verified load and all 9 checks.

@@ -5,13 +5,16 @@
 		
 		potential = {
 			num_of_cities >= 1
-			NOT = {
-				any_country = {
-					tag = FNN
-				}
-			}
 			capital_scope = {
 				is_in_region = funan_region
+			}
+			# Look Funan up by tag instead of looping over every country, after the cheap
+			# capital check (IRSE experiment 25). has_land: a dead country never matched any_country.
+			NOT = {
+				AND = {
+					exists = c:FNN
+					c:FNN = { has_land = yes }
+				}
 			}
 		}
 		

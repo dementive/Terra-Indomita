@@ -664,9 +664,12 @@ dhe_achaean_league.4 = {
 		            }
 		        }
 	        }
-	        make_subject = {
-	            type = feudatory
-	            target = scope:sicyon_country
+	        if = {
+	            limit = { scope:sicyon_country = { is_subject = no } }
+	            make_subject = {
+	                type = feudatory
+	                target = scope:sicyon_country
+	            }
 	        }
 	        scope:sicyon_country = {
 				if = {
@@ -712,10 +715,6 @@ dhe_achaean_league.4 = {
 				set_as_ruler = scope:aratus_scope
             }
 		}
-        make_subject = {
-            type = feudatory
-            target = scope:sicyon_country
-        }		
 	}
 
 	option = {		### Aratus of Sikyon
@@ -762,6 +761,15 @@ dhe_achaean_league.5 = {
 
 	option = {
 		name = "dhe_achaean_league.5.b"
+		trigger = {
+			NOT = {
+				scope:former_subject = {
+					any_current_war = {
+						any_war_participant = { this = root }
+					}
+				}
+			}
+		}
         scope:former_subject = {
 			declare_war_with_wargoal = {
 	            war_goal = independence_wargoal
