@@ -34,13 +34,16 @@ me_arvernia.2 = {
             }
             save_scope_as = clan_chief_one
         }
-        ordered_character = {
-            limit = {
-                is_clan_chief = yes
-                is_ruler = no
-                age != scope:clan_chief_one.age
+        if = {
+            limit = { exists = scope:clan_chief_one }
+            ordered_character = {
+                limit = {
+                    is_clan_chief = yes
+                    is_ruler = no
+                    age != scope:clan_chief_one.age
+                }
+                save_scope_as = clan_chief_two
             }
-            save_scope_as = clan_chief_two
         }
     }
 
@@ -52,8 +55,8 @@ me_arvernia.2 = {
             name = arvernia_clan_chief_one_support_mod
             duration = 3650
         }
-        scope:clan_chief_one = {add_loyalty = loyalty_war_council_agrees}
-        scope:clan_chief_two = {add_loyalty = loyalty_picked_other_side}
+        if = { limit = { exists = scope:clan_chief_one } scope:clan_chief_one = { add_loyalty = loyalty_war_council_agrees } }
+        if = { limit = { exists = scope:clan_chief_two } scope:clan_chief_two = { add_loyalty = loyalty_picked_other_side } }
         custom_tooltip = me_arvernia_2_tooltip
     }
 
@@ -65,8 +68,8 @@ me_arvernia.2 = {
             name = arvernia_clan_chief_two_support_mod
             duration = 3650
         }
-        scope:clan_chief_one = {add_loyalty = loyalty_picked_other_side}
-        scope:clan_chief_two = {add_loyalty = loyalty_war_council_agrees}
+        if = { limit = { exists = scope:clan_chief_one } scope:clan_chief_one = { add_loyalty = loyalty_picked_other_side } }
+        if = { limit = { exists = scope:clan_chief_two } scope:clan_chief_two = { add_loyalty = loyalty_war_council_agrees } }
         custom_tooltip = me_arvernia_2_tooltip
     }
 
@@ -112,13 +115,16 @@ me_arvernia.4 = {
             }
             save_scope_as = clan_chief_one
         }
-        ordered_character = {
-            limit = {
-                is_clan_chief = yes
-                is_ruler = no
-                age != scope:clan_chief_one.age
+        if = {
+            limit = { exists = scope:clan_chief_one }
+            ordered_character = {
+                limit = {
+                    is_clan_chief = yes
+                    is_ruler = no
+                    age != scope:clan_chief_one.age
+                }
+                save_scope_as = clan_chief_two
             }
-            save_scope_as = clan_chief_two
         }
         hidden_effect = {
             create_character = {
@@ -191,8 +197,8 @@ me_arvernia.4 = {
                     }
                 }
         }
-        scope:clan_chief_one = {add_loyalty = loyalty_war_council_agrees}
-        scope:clan_chief_two = {add_loyalty = loyalty_picked_other_side}
+        if = { limit = { exists = scope:clan_chief_one } scope:clan_chief_one = { add_loyalty = loyalty_war_council_agrees } }
+        if = { limit = { exists = scope:clan_chief_two } scope:clan_chief_two = { add_loyalty = loyalty_picked_other_side } }
         custom_tooltip = me_arvernia_4_tooltip
     }
 
@@ -201,8 +207,8 @@ me_arvernia.4 = {
         current_ruler = {
             force_add_trait = conqueror
         }
-        scope:clan_chief_one = {add_loyalty = loyalty_picked_other_side}
-        scope:clan_chief_two = {add_loyalty = loyalty_war_council_agrees}
+        if = { limit = { exists = scope:clan_chief_one } scope:clan_chief_one = { add_loyalty = loyalty_picked_other_side } }
+        if = { limit = { exists = scope:clan_chief_two } scope:clan_chief_two = { add_loyalty = loyalty_war_council_agrees } }
         custom_tooltip = me_arvernia_4_tooltip
     }
 }
@@ -369,13 +375,16 @@ me_arvernia.11 = {
             }
             save_scope_as = clan_chief_one
         }
-        ordered_character = {
-            limit = {
-                is_clan_chief = yes
-                is_ruler = no
-                age != scope:clan_chief_one.age
+        if = {
+            limit = { exists = scope:clan_chief_one }
+            ordered_character = {
+                limit = {
+                    is_clan_chief = yes
+                    is_ruler = no
+                    age != scope:clan_chief_one.age
+                }
+                save_scope_as = clan_chief_two
             }
-            save_scope_as = clan_chief_two
         }
         hidden_effect = {
             create_character = {
@@ -449,8 +458,8 @@ me_arvernia.11 = {
                     }
                 }
             }
-        scope:clan_chief_one = {add_loyalty = loyalty_war_council_agrees}
-        scope:clan_chief_two = {add_loyalty = loyalty_picked_other_side}
+        if = { limit = { exists = scope:clan_chief_one } scope:clan_chief_one = { add_loyalty = loyalty_war_council_agrees } }
+        if = { limit = { exists = scope:clan_chief_two } scope:clan_chief_two = { add_loyalty = loyalty_picked_other_side } }
         custom_tooltip = me_arvernia_11_tooltip
     }
     option = {
@@ -458,8 +467,8 @@ me_arvernia.11 = {
         current_ruler = {
             force_add_trait = ambitious
         }
-        scope:clan_chief_one = {add_loyalty = loyalty_picked_other_side}
-        scope:clan_chief_two = {add_loyalty = loyalty_war_council_agrees}
+        if = { limit = { exists = scope:clan_chief_one } scope:clan_chief_one = { add_loyalty = loyalty_picked_other_side } }
+        if = { limit = { exists = scope:clan_chief_two } scope:clan_chief_two = { add_loyalty = loyalty_war_council_agrees } }
         custom_tooltip = me_arvernia_11_tooltip
     }
 }
@@ -497,13 +506,16 @@ me_arvernia.13 = {
             }
             save_scope_as = clan_chief_one
         }
-        ordered_character = {
-            limit = {
-                is_clan_chief = yes
-                is_ruler = no
-                age != scope:clan_chief_one.age
+        if = {
+            limit = { exists = scope:clan_chief_one }
+            ordered_character = {
+                limit = {
+                    is_clan_chief = yes
+                    is_ruler = no
+                    age != scope:clan_chief_one.age
+                }
+                save_scope_as = clan_chief_two
             }
-            save_scope_as = clan_chief_two
         }
     }
 
@@ -511,8 +523,8 @@ me_arvernia.13 = {
         name = "me_arvernia_13.a"
         change_country_name = "arvernian_league_name"
         add_political_influence = 50
-        scope:clan_chief_one = {add_loyalty = loyalty_war_council_agrees}
-        scope:clan_chief_two = {add_loyalty = loyalty_war_council_agrees}
+        if = { limit = { exists = scope:clan_chief_one } scope:clan_chief_one = { add_loyalty = loyalty_war_council_agrees } }
+        if = { limit = { exists = scope:clan_chief_two } scope:clan_chief_two = { add_loyalty = loyalty_war_council_agrees } }
         current_ruler = {
             add_finesse = 1
         }
@@ -719,13 +731,16 @@ me_arvernia.16 = {
             }
             save_scope_as = clan_chief_one
         }
-        ordered_character = {
-            limit = {
-                is_clan_chief = yes
-                is_ruler = no
-                age != scope:clan_chief_one.age
+        if = {
+            limit = { exists = scope:clan_chief_one }
+            ordered_character = {
+                limit = {
+                    is_clan_chief = yes
+                    is_ruler = no
+                    age != scope:clan_chief_one.age
+                }
+                save_scope_as = clan_chief_two
             }
-            save_scope_as = clan_chief_two
         }
     }
 
