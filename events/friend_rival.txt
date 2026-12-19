@@ -758,7 +758,13 @@ friend_rival.11 = {
 			limit = {
 				char_can_have_friends_trigger = yes
 			}
-			add_friend = scope:targeter
+			if = {
+				limit = {
+					exists = scope:targeter
+					scope:targeter = { is_alive = yes }
+				}
+				add_friend = scope:targeter
+			}
 		}
 	}
 	
@@ -768,8 +774,14 @@ friend_rival.11 = {
 			limit = {
 				is_ruler = yes
 			}
-			scope:targeter = {
-				add_loyalty = loyalty_friendship_overruled
+			if = {
+				limit = {
+					exists = scope:targeter
+					scope:targeter = { is_alive = yes }
+				}
+				scope:targeter = {
+					add_loyalty = loyalty_friendship_overruled
+				}
 			}
 		}
 	}

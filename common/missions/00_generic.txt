@@ -26,6 +26,8 @@ generic_mission_conquer_region = { #Conquer Region
 
 	potential = {
 		TI_generic_infrastructure_mission_block = yes
+		invictus_mission_block_trigger = yes
+		has_civil_war = no
 		any_owned_province = {
 			any_neighbor_province = {
 				is_sea = no
@@ -34,6 +36,8 @@ generic_mission_conquer_region = { #Conquer Region
 					owner = root
 				} 
 				exists = region
+				generic_block_trigger = yes
+				TI_generic_mission_block = yes
 				region = {
 					any_region_province = {
 						percent < 0.75
@@ -44,12 +48,8 @@ generic_mission_conquer_region = { #Conquer Region
 						}
 					}
 				}
-				generic_block_trigger = yes
-				TI_generic_mission_block = yes
 			}
 		}
-		invictus_mission_block_trigger = yes
-		has_civil_war = no
 	} 
 
 	abort = {

@@ -2344,7 +2344,6 @@ me_tayuan_ferghana.3006 = {
     desc = me_tayuan_ferghana.3006.desc
     picture = greek_home
     left_portrait = current_ruler
-    right_portrait = scope:tayallycountry.current_ruler
 
     immediate = {
         random_neighbour_country = {
@@ -2355,6 +2354,21 @@ me_tayuan_ferghana.3006 = {
                 }
             }
             save_scope_as = tay_allycountry
+        }
+        if = {
+            limit = {
+                NOT = { exists = scope:tay_allycountry }
+            }
+            random_country = {
+                limit = {
+                    NOT = { this = root }
+                    opinion = {
+                        target = root
+                        value >= 70
+                    }
+                }
+                save_scope_as = tay_allycountry
+            }
         }
     }
 

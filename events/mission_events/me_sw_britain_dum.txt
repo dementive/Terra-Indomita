@@ -455,19 +455,9 @@
     desc = 01_sw_britain_dum_17_desc
     picture = celtic_chiefs
     left_portrait = current_ruler
-    right_portrait = scope:civil_war_leader
-    right_portrait = scope:civil_war_general
     
     immediate = {
         hidden_effect = {
-            random_character = {
-                limit = {
-                    is_clan_chief = yes
-                    is_ruler = no
-                    age != scope:civil_war_leader 
-                }
-                save_scope_as = civil_war_general
-            }
             random_character = {
                 limit = {
                     is_clan_chief = yes
@@ -476,28 +466,17 @@
                 remove_all_positions = yes
                 save_scope_as = civil_war_leader
             }
+            random_character = {
+                limit = {
+                    is_clan_chief = yes
+                    is_ruler = no
+                    NOT = { this = scope:civil_war_leader }
+                }
+                save_scope_as = civil_war_general
+            }
             random_owned_province = {
                 limit = { is_capital = no }
                 save_scope_as = civil_war_capital
-            }
-            ordered_owned_province = {
-                limit = {
-                    is_capital = no
-                }
-                order_by = province_unrest
-                max = argos_half_of_all_provinces #Give half of your provinces to the revolt
-                set_owned_by = scope:dumnonia_revolt_country
-                add_claim = root
-            }
-            every_owned_province = {
-                add_claim = scope:dumnonia_revolt_country
-            }
-            every_character = {
-                limit = {
-                    loyalty < 30
-                    NOT = { has_character_modifier = support_gathered }
-                }
-                move_country = scope:dumnonia_revolt_country
             }
         }
     }
@@ -509,18 +488,57 @@
             add_popularity = -5
             add_trait = ambitious
         }
-        scope:civil_war_leader = {
-            add_loyalty = gesture_denied
+        if = {
+            limit = { exists = scope:civil_war_leader }
+            scope:civil_war_leader = {
+                add_loyalty = gesture_denied
+            }
         }
-        scope:civil_war_general = {
-            add_loyalty = gesture_denied
+        if = {
+            limit = { exists = scope:civil_war_general }
+            scope:civil_war_general = {
+                add_loyalty = gesture_denied
+            }
         }
     }
 
     option = {
         highlight = yes
         add_tyranny = 15
-        start_civil_war = scope:civil_war_leader
+        if = {
+            limit = { exists = scope:civil_war_leader }
+            start_civil_war = scope:civil_war_leader
+            hidden_effect = {
+                if = {
+                    limit = {
+                        exists = scope:civil_war_leader.employer
+                        NOT = { scope:civil_war_leader.employer = root }
+                    }
+                    scope:civil_war_leader.employer = {
+                        save_scope_as = dumnonia_revolt_country
+                    }
+                    ordered_owned_province = {
+                        limit = {
+                            is_capital = no
+                        }
+                        order_by = province_unrest
+                        max = argos_half_of_all_provinces #Give half of your provinces to the revolt
+                        set_owned_by = scope:dumnonia_revolt_country
+                        add_claim = root
+                    }
+                    every_owned_province = {
+                        add_claim = scope:dumnonia_revolt_country
+                    }
+                    every_character = {
+                        limit = {
+                            loyalty < 30
+                            NOT = { has_character_modifier = support_gathered }
+                        }
+                        move_country = scope:dumnonia_revolt_country
+                    }
+                }
+            }
+        }
         change_government = despotic_monarchy
 		switch_government_type_event_clearup_effect = yes
         custom_tooltip = 01_sw_britain_dum_17_tooltip

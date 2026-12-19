@@ -202,7 +202,6 @@ me_icenia.11 = {
     picture = celtic_chiefs
 	
     left_portrait = root.current_ruler
-    right_portrait = scope:civil_war_leader
 
     immediate = {
         hidden_effect = {
@@ -218,22 +217,6 @@ me_icenia.11 = {
                 limit = { is_capital = no }
                 save_scope_as = civil_war_capital
             }
-            ordered_owned_province = {
-                limit = {
-                    is_capital = no
-                }
-                order_by = province_unrest
-                max = argos_half_of_all_provinces #Give half of your provinces to the revolt
-                set_owned_by = scope:icenia_revolt_country
-                add_claim = root
-            }
-            every_character = {
-                limit = {
-                    loyalty < 30
-                    NOT = { has_character_modifier = support_gathered }
-                }
-                move_country = scope:icenia_revolt_country
-            }
         }
     }
 
@@ -241,15 +224,47 @@ me_icenia.11 = {
     option = {
         custom_tooltip = me_icenia_11_tooltip
         name = "me_icenia_11.a"
-        set_as_ruler = scope:civil_war_leader
-        
+        if = {
+            limit = { exists = scope:civil_war_leader }
+            set_as_ruler = scope:civil_war_leader
+        }
     }
 
     option = {
         highlight = yes
         custom_tooltip = me_icenia_11_tooltip
         name = "me_icenia_11.b"
-        start_civil_war = scope:civil_war_leader
+        if = {
+            limit = { exists = scope:civil_war_leader }
+            start_civil_war = scope:civil_war_leader
+            hidden_effect = {
+                if = {
+                    limit = {
+                        exists = scope:civil_war_leader.employer
+                        NOT = { scope:civil_war_leader.employer = root }
+                    }
+                    scope:civil_war_leader.employer = {
+                        save_scope_as = icenia_revolt_country
+                    }
+                    ordered_owned_province = {
+                        limit = {
+                            is_capital = no
+                        }
+                        order_by = province_unrest
+                        max = argos_half_of_all_provinces #Give half of your provinces to the revolt
+                        set_owned_by = scope:icenia_revolt_country
+                        add_claim = root
+                    }
+                    every_character = {
+                        limit = {
+                            loyalty < 30
+                            NOT = { has_character_modifier = support_gathered }
+                        }
+                        move_country = scope:icenia_revolt_country
+                    }
+                }
+            }
+        }
     }
 }
 

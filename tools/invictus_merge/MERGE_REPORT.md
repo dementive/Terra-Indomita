@@ -327,3 +327,31 @@ Applied after the original merge report, preferring fixes that keep behaviour un
 **Verification**
 - Final 1-year headless run after all edits: 45 error-log entries, all pre-existing benign noise (2 `food_percentage` duplicate-token lines, 5 `dlc` lines, 36 set-but-never-used variable warnings, 2 engine assertions, 1 invalid material). All 9 scripted checks passed. Re-verified after the static sweep (`ti_release_1y`): identical 45 entries and all 9 checks pass.
 - 5-year headless run (`ti_final_5y`): 50 entries, all 9 checks passed. Zero acting_as_ashoka, AGE_sguis, praetor, stale used-variable, dangling-invention, unwritten-event or fixed event-scope errors; remaining are the benign items above, 2 headless-only Parthia loc warnings, and 3 rare `state_improvement.txt` state-scope events listed under Still open. `me_carthage_invasion.txt` was guarded after that run and a follow-up 1-year run re-verified load and all 9 checks.
+
+## 11. Final release audit (three Muse Ember rounds) and safe performance pass
+
+Done on top of `e37f380b7` before the final release, with three independent read-only Muse Ember audits and a full 5-year trigger profile.
+
+**Round 1 audit fixes**
+- Samnium marriage options: `scope:sam_marry_local_girl_tt` -> `scope:sam_marriage_scope` (both events).
+- Patavi revolt: `set_controller` now targets the saved country `scope:patavi_patavium_country`, not the variable name.
+- Dumnonia `.17` and Icenia `.11` civil wars: leader/general selection fixed (leader first; general excludes leader), and the half-province/claim/character transfers moved into the confront option after `start_civil_war` with an employer-save guard matching the Argos pattern. Getae `.12` lost its copy-pasted dead Icenia civil-war immediate (its options are deification/government only).
+- Duplicate `super_decentralized_law_two` in the council law group renamed to `tribal_council_default_law` with English localization; `super_decentralized_law_two` remains solely the military law.
+- Carthage `republican_mediterranean_car_1` faction-impact block renamed from duplicate `_car_2`; duplicate vanilla-valued `lex_porcia` in `00_ROM.txt` removed (judicial law version kept).
+- Missing-scope portrait/goto fixes: `dhe_macedon.15`, `dhe_dde_pyrrhus.23`, `me_tayuan_ferghana.3006`, `me_macedon_1_legacy.61`, `me_armenia.20`, `rel_flavor_kemetic.8`, `me_patauion_02.56`, `senate_objectives.10`, five Buddhist events and `me_egypt_3_empire.14` (`scope:current_ruler` -> `current_ruler`); removed the invalid `character_events.34` portrait.
+- Removed two dead malformed scripted effects (`mac_5_tribe_effect`, `gm_5_bartering_portrait_effect`) and fixed remaining unguarded `dhe_slave.2` governor switches (all four options) plus removed unguarded governor portraits in `dhe_slave.1`/`.2`; `dhe_slave.1` options all now require `exists = governor`.
+- Added missing deity database entries: 11530-11538 for nine Hundred Schools deities, 759 for Ninshubur, 1559 for Nethuns. Fixed all mismatched/missing English deity localization keys (Ninshubur, Pinikir/Pinigir, Shuqamuna, Mater Matuta, Anuket, Heryshaf, Ifri, Steppes Nat, Jasin Pha, Tai Lang; Manichaean Krishna/Bardaisan) and fixed `deity_manichaean_krishna` self-trigger.
+- Deduplicated same-file localization keys in `localization/replace/laws_l_english.yml`, `localization/replace/offices_l_english.yml` and one German mission file (keeping live last occurrences); fixed wrong-winner localization for `cr_carthage_invasion_missions.17` and `flavor_gaul.46`; removed the duplicate `flavor_gaul.47-53` block from `00_TODO`.
+- Fixed setup province 5962 modifier typo (`generic__spawn_place` -> `generic_barbarian_spawn_place`), moved `l_english:` to line 1 in three mission loc files, fixed literal `/n/n` escapes in two descriptions.
+
+**Round 2/3 fixes**
+- Completed `dhe_slave` governor guards after the 5-year run exposed `.1.c` (`dhe_slave.1` four options + portrait); guarded `friend_rival.11` targeter effects (`exists` + `is_alive` re-check at execution).
+- Added `events/office_events.txt` vanilla override guarding `office.1` targeter `add_friend`/`add_rival`/loyalty effects against a dead `scope:targeter` (fixes base-game `add_rival scope was dead`).
+- Restored original evaluation order for `subjugate_maldives_decision.potential` with a `p:10598 = { has_owner = yes }` guard.
+- Fixed German Pinikir loc keys/reference, completed English Pinikir self-reference, fixed Meskilak's apotheosis tooltip key suffix, removed remaining conditional portraits in Icenia/Dumnonia/Tayuan, and added a Tayuan `tay_allycountry` fallback (`random_country` with opinion >= 70) so its description scope resolves for distant-ally/subject paths.
+
+**Safe performance pass** (based on `reports/terra_indomita.md`, measured with IRSE `diagnostics.trigger_profile` over 5 years, 450-455)
+- Applied and kept: reordering `generic_mission_conquer_region.potential` gates before the neighbor/region scan (45,973.6 ms -> 42,421.6 ms in the final run); unique-tag `any_country` scans in Turdetania/Crete/Saxonia aborts changed to `exists = c:TAG` + `c:TAG = { ... }` (their abort blocks dropped out of the profile top-500 entirely; baseline ~4.4 s combined).
+- Measured regressions reverted/avoided: generic home infrastructure gate reorder (5.17 s -> 6.83 s in a test run) restored to original order; Maldives decision reorder restored to original order with owner guard.
+- Final 5-year profile run (`terra-indomita-tp-final-450-5y`): 589.5M trigger evaluations, 230.4 s trigger CPU (baseline 234.1 s), 20.5 s effects; top block generic conquer 42.4 s (18.4%); overall wall 216.6 s vs 214.0 s baseline (within single-run noise). No dhe_slave or office_events errors; remaining log entries are known benign (2 rare `state_improvement` state-scope events, 2 Parthia headless loc warnings, and the 44-entry load/assertion baseline).
+- Final verification after the last `friend_rival.11` guard: 1-year headless run `ti_final_release_check_1y` passes all 9 scripted checks, `error.log` 44 entries (known benign baseline), 0 brace errors, all loc BOMs present, 0 same-file duplicate loc keys, 0 missing deity loc keys, all touched files CRLF/BOM-conformant.
