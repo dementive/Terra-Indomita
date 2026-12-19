@@ -1401,18 +1401,29 @@ family_events.9 = {
 				}
 				scope:family_candidate_2 = { #Needs to not be same party as 1
 					root = {
-						random_party = {
-							limit = {
-								NOT = {
-									this = scope:family_candidate_1.character_party
+						if = {
+							limit = { scope:family_candidate_1 = { exists = character_party } }
+							random_party = {
+								limit = {
+									NOT = {
+										this = scope:family_candidate_1.character_party
+									}
 								}
+								save_scope_as = candidate_2_party
 							}
-							save_scope_as = candidate_2_party
+						}
+						else = {
+							random_party = {
+								save_scope_as = candidate_2_party
+							}
 						}
 					}
-					add_party_conviction = {
-						party = scope:candidate_2_party
-						value = 100
+					if = {
+						limit = { exists = scope:candidate_2_party }
+						add_party_conviction = {
+							party = scope:candidate_2_party
+							value = 100
+						}
 					}
 					#No ending else since this should have gone through all parties
 				}
@@ -1586,17 +1597,24 @@ family_events.9 = {
 					root = {
 						random_party = {
 							limit = {
-								NOR = {
-									this = scope:family_candidate_1.character_party
-									this = scope:family_candidate_2.character_party
+								trigger_if = {
+									limit = { scope:family_candidate_1 = { exists = character_party } }
+									NOT = { this = scope:family_candidate_1.character_party }
+								}
+								trigger_if = {
+									limit = { scope:family_candidate_2 = { exists = character_party } }
+									NOT = { this = scope:family_candidate_2.character_party }
 								}
 							}
 							save_scope_as = candidate_3_party
 						}
 					}
-					add_party_conviction = {
-						party = scope:candidate_3_party
-						value = 100
+					if = {
+						limit = { exists = scope:candidate_3_party }
+						add_party_conviction = {
+							party = scope:candidate_3_party
+							value = 100
+						}
 					}
 					#No ending else since this should have gone through all parties
 				}
@@ -1737,9 +1755,12 @@ family_events.9 = {
 				}
 			}
 		}
-		add_party_approval = {
-			party = scope:family_candidate_1.character_party
-			value = party_approval_large
+		if = {
+			limit = { scope:family_candidate_1 = { exists = character_party } }
+			add_party_approval = {
+				party = scope:family_candidate_1.character_party
+				value = party_approval_large
+			}
 		}
 	}
 	option = {
@@ -1763,9 +1784,12 @@ family_events.9 = {
 				}
 			}
 		}
-		add_party_approval = {
-			party = scope:family_candidate_2.character_party
-			value = party_approval_large
+		if = {
+			limit = { scope:family_candidate_2 = { exists = character_party } }
+			add_party_approval = {
+				party = scope:family_candidate_2.character_party
+				value = party_approval_large
+			}
 		}
 	}
 	option = {
@@ -1789,9 +1813,12 @@ family_events.9 = {
 				}
 			}
 		}
-		add_party_approval = {
-			party = scope:family_candidate_3.character_party
-			value = party_approval_large
+		if = {
+			limit = { scope:family_candidate_3 = { exists = character_party } }
+			add_party_approval = {
+				party = scope:family_candidate_3.character_party
+				value = party_approval_large
+			}
 		}
 	}
 	option = {
@@ -1826,6 +1853,7 @@ family_events.9 = {
 				exists = scope:family_candidate_1
 				scope:family_candidate_1 = {
 					is_alive = yes
+					exists = character_party
 				}
 			}
 			scope:family_candidate_1 = {
@@ -1839,6 +1867,7 @@ family_events.9 = {
 				exists = scope:family_candidate_2
 				scope:family_candidate_2 = {
 					is_alive = yes
+					exists = character_party
 				}
 			}
 			scope:family_candidate_2 = {
@@ -1852,6 +1881,7 @@ family_events.9 = {
 				exists = scope:family_candidate_3
 				scope:family_candidate_3 = {
 					is_alive = yes
+					exists = character_party
 				}
 			}
 			scope:family_candidate_3 = {

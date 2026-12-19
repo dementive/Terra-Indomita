@@ -753,6 +753,8 @@ me_messapia.23 = { # Brothers by Blood
         if = {
             limit = {
                 tag = MSP
+                NOT = { is_subject_of = c:APU }
+                NOT = { c:APU = { is_subject_of = ROOT } }
             }
             make_subject = {
                 target = c:APU
@@ -762,6 +764,8 @@ me_messapia.23 = { # Brothers by Blood
         else_if = {
             limit = {
                 tag = APU
+                NOT = { is_subject_of = c:MSP }
+                NOT = { c:MSP = { is_subject_of = ROOT } }
             }
             make_subject = {
                 target = c:MSP

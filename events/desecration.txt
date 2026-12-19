@@ -25,7 +25,12 @@ desecration.1 = {
 
 	option = {
 		name = "desecration.1.a"
-		owner = { add_opinion = { target = scope:sacker modifier = sacked_our_holy_site } }
+		owner = {
+			if = {
+				limit = { NOT = { this = scope:sacker } }
+				add_opinion = { target = scope:sacker modifier = sacked_our_holy_site }
+			}
+		}
 	}
 
 }

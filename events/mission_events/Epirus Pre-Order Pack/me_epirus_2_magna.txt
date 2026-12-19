@@ -550,7 +550,8 @@ me_epirus_2_magna.9 = {							    # Round on the Cities - Start/End
         if = {
             limit = { 
                 p:67.owner = {
-                    is_ai = no    
+                    is_ai = no
+                    NOT = { this = ROOT }
                 }
             }
             declare_war_with_wargoal = {
@@ -559,7 +560,12 @@ me_epirus_2_magna.9 = {							    # Round on the Cities - Start/End
                 target = p:67.owner
             }
         }
-        else = {
+        else_if = {
+            limit = {
+                p:67.owner = {
+                    NOT = { this = ROOT }
+                }
+            }
             declare_war_with_wargoal = {
                 war_goal = conquer_wargoal
                 province = 67

@@ -380,3 +380,41 @@ Done after commit `2c76478af` as the last release check. Three fresh independent
 - Round 3 found 0 Blockers and all prior fixes correct. It reported one Important (`me_seleukid_03_anatolia.1-.18` event localization absent from TI loc; note installed vanilla English has these keys in `seleukid_missions_events_l_english .yml`, while the report scanned TI-active loc) and five Minor groups, all localization-only: 16 empty law descs, 17 empty decision descs, 70 empty mission-task descs, 170 empty event loc values (scaffold series etc), and 3 modifier entries (`last_bastion_mod` missing; `released_country_mil_tradition_1/2_ai_mod` empty).
 - Per the owner's final direction, **no localization was written for events** (so Round 3 I1 and M4 event locs are intentionally left untouched), and **existing empty localization values are left empty** to stay true to the scripter's intent (blank descriptions/options show blank, not raw keys). The only Round 3 change is adding the missing `last_bastion_mod: "Last Bastion"` name key in `localization/english/modifiers_inv_1_0_l_english.yml` to prevent a raw key; no description was invented. Previously added `land_tithe_desc` text and the `te_christianity.71.d` event option name/loc were reverted to keep event/empty-loc policy consistent.
 - Final verification after all changes: 1-year headless run `ti_muse_final_check_1y` passes all 9 scripted checks; `error.log` has the 44-entry known-benign baseline; brace balance 0, all `.yml` BOMs present, 0 same-file duplicate loc keys, `git diff --check` clean.
+
+## 13. Headed 10-year verification and crash/edge-case hardening
+
+Ran Terra-Indomita `450 -> 460.1.1` (10 game years) headed with the renderer on and a graceful close, using the shipped `irse_core.dll` (`9ec4def5d6df5928`).
+
+### Release-blocking crash found and fixed
+- The first headed run crashed at ~456.8 in `CInviteToDefensiveLeagueAction` writing into the global read-only null relation-status object. `setup/main/02_diplomacy.txt` listed `TRZ` in two defensive leagues at once (stale `SNP/AMS/TRZ` block plus the merged `KRS/TRZ` league). Removed the stale duplicate `SNP/AMS/TRZ` block (Invictus keeps only the SNP-AMS alliance and KRS-TRZ league).
+
+### Additional script-edge guards found by the 10-year runs
+- `events/roman_conquest.txt` + `common/scripted_effects/ti_roman_conquest_fix.txt`: Gallic exodus effect used `p:142.area` (now `pisae_area` after the map remap) instead of `area:ariminum_area`; added TI-local corrected effect and call inside the owning condition.
+- `events/mission_events/me_chu.txt`: guard AI `declare_war_with_wargoal` when already fighting alongside the target in a war.
+- `events/mission_events/me_messapia.txt`: guard `make_subject` (event .23) when a dependency already exists.
+- `events/mission_events/me_tayuan.txt`: clear any office held by `scope:tayuan_explorer` before `create_unit` assigns him as commander.
+- `events/flavor_cyprus.txt`: skip `set_conquered_by` for provinces already owned by Soloi.
+- `events/dhe/dhe_diadochi.txt`: guard `release_subject` calls on unset/non-overlord scopes, and guard `is_war_leader` white-peace loops against wars not containing the second country.
+- `events/dhe/dhe_macedon.txt` / `events/mission_events/Epirus Pre-Order Pack`: not changed; see residual caveats below.
+- `events/mission_events/me_rhodes.txt`: `exists = commander` before the commander trigger.
+- `common/missions/02_odrysia_missions_01_freedom.txt`, `events/mission_events/me_odrysia.txt`: guard `overlord` effects with `is_subject = yes` / `root = { is_subject = yes }`.
+- `events/rise_of_the_family.txt`: handle republics with fewer than three parties or created candidates without a party; guard `random_party` selection and `add_party_conviction`/`add_party_approval`/`character_party` uses.
+- `common/scripted_effects/CFT_scripted_effects.txt`: guard `monthly_perk_distribution_effect` against a dead country or missing ruler before `root.current_ruler` access.
+- `events/mission_events/me_phoenicia.txt`: skip `make_subject` when target is already a subject.
+- `events/religion_flavor/rel_flavor_kemetic.txt`: guard `tekh_province` festival modifier when scope is unset.
+- `events/mission_events/Epirus Pre-Order Pack/me_epirus_2_magna.txt`: guard self-war declarations in event .9.
+- `events/mission_events/me_cappadocia.txt`: guard `overlord` trigger_event when independent.
+- `common/ambitions/01_schemes.txt`: guard `is_friend = employer.current_ruler` with `exists = employer` and `exists = current_ruler`.
+- `events/senate_objectives.txt`: require `exists = scope:sen_obj_app_mem_gen_party` before comparing governor party (appointment agenda scope can be unset at abort).
+- `common/missions/02_fezzani_missions_01.txt`: use direct `hidden:p:9957.state` for task 203 improvement check.
+- `events/desecration.txt`: skip self-opinion in `desecration.1.a`.
+- `events/mission_events/me_joseon.txt`: only `set_capital = p:8801` when the country owns it.
+- `events/mission_events/me_messapia.txt` + `common/scripted_effects/00_mission_effects_inv_1_0.txt`: guard `samnium_war_rep_var` read in the shown tooltip path.
+- `events/mission_events/me_turdetania_01_generic.txt`: add option triggers for missing peaceful/warlike politician scopes.
+- `events/mission_events/me_messapia.txt`, `me_tayuan.txt`, etc. verified with brace/BOM checks and `git diff --check` clean.
+- Added guarded vanilla-path overrides `events/country_diplomacy.txt` (`friendly_character_foreign`/`root` option effects) and `events/dip_friends_rivals_events.txt` (`dip_friends_rivals.3` requires a valid overlord/ruler).
+
+### Final headed run
+- Run label `ti_headed_10y_final6` (Terra-Indomita, start 450, 10 years, windowed with renderer, graceful close): reached `460.1.1`, exit code 0, `ending: closed`, wall 512 s.
+- All 13 scripted tests OK; IRSE `host identity OK`, `perf: applied=10 failed=0`, verify counters (decision_skip, event_queue, interaction_skip, relation_scan, scripted_gui_skip, trade_route_memo) all 0.
+- Residual `error.log`: startup baseline warnings/assertion noise (`TagID < TAG_LIMIT`, `IsSynchronizedAI`, invalid material), 9 accepted rare `events/state_improvement.txt` invalid-state timing errors, and 2 rare edge-case script logs (`me_pontus.2224` war-leader white peace / `dhe_macedon.7` civil war refusal). No crashes, no IRSE failures, no missing-localization or duplicate-key errors.

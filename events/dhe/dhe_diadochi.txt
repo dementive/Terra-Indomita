@@ -4576,9 +4576,23 @@ diadochi_flavor.49 = { # Egypt post Ipsos
 			every_current_war = {
 				limit = {
 					is_war_leader = ROOT
-					is_war_leader = scope:antigonids_scope
 				}
-				force_white_peace = THIS
+				save_scope_as = ti_white_peace_war
+				if = {
+					limit = {
+						scope:antigonids_scope = {
+							any_current_war = {
+								this = scope:ti_white_peace_war
+							}
+						}
+					}
+					if = {
+						limit = {
+							is_war_leader = scope:antigonids_scope
+						}
+						force_white_peace = THIS
+					}
+				}
 			}
 		}
 		hidden_effect = {
@@ -5144,9 +5158,23 @@ diadochi_flavor.50 = { # Thrace post Ipsos
 			every_current_war = {
 				limit = {
 					is_war_leader = ROOT
-					is_war_leader = scope:antigonids_scope
 				}
-				force_white_peace = THIS
+				save_scope_as = ti_white_peace_war
+				if = {
+					limit = {
+						scope:antigonids_scope = {
+							any_current_war = {
+								this = scope:ti_white_peace_war
+							}
+						}
+					}
+					if = {
+						limit = {
+							is_war_leader = scope:antigonids_scope
+						}
+						force_white_peace = THIS
+					}
+				}
 			}
 		}
 	}
@@ -5480,9 +5508,23 @@ diadochi_flavor.51 = { # Seleukids post Ipsos
 			every_current_war = {
 				limit = {
 					is_war_leader = ROOT
-					is_war_leader = scope:antigonids_scope
 				}
-				force_white_peace = THIS
+				save_scope_as = ti_white_peace_war
+				if = {
+					limit = {
+						scope:antigonids_scope = {
+							any_current_war = {
+								this = scope:ti_white_peace_war
+							}
+						}
+					}
+					if = {
+						limit = {
+							is_war_leader = scope:antigonids_scope
+						}
+						force_white_peace = THIS
+					}
+				}
 			}
 		}
 	}
@@ -8685,9 +8727,23 @@ diadochi_flavor.60 = { # Macedon post Ipsos (Fixed) ##superceeded by diadochi_fl
 			every_current_war = {
 				limit = {
 					is_war_leader = ROOT
-					is_war_leader = c:PRY
 				}
-				force_white_peace = THIS
+				save_scope_as = ti_white_peace_war
+				if = {
+					limit = {
+						c:PRY = {
+							any_current_war = {
+								this = scope:ti_white_peace_war
+							}
+						}
+					}
+					if = {
+						limit = {
+							is_war_leader = c:PRY
+						}
+						force_white_peace = THIS
+					}
+				}
 			}
 		}
 	}
@@ -11085,9 +11141,23 @@ diadochi_flavor.83 = { # Macedon post Ipsos (NEW)
 			every_current_war = {
 				limit = {
 					is_war_leader = ROOT
-					is_war_leader = c:PRY
 				}
-				force_white_peace = THIS
+				save_scope_as = ti_white_peace_war
+				if = {
+					limit = {
+						c:PRY = {
+							any_current_war = {
+								this = scope:ti_white_peace_war
+							}
+						}
+					}
+					if = {
+						limit = {
+							is_war_leader = c:PRY
+						}
+						force_white_peace = THIS
+					}
+				}
 			}
 		}
 	}
@@ -11334,7 +11404,14 @@ diadochi_flavor.84 = { # Caria post Ipsos (NEW)
 					}
 				}
 				save_temporary_scope_as = temp_caria_trade_subject
-				hidden_effect = { c:PRY = { release_subject = scope:temp_caria_trade_subject } }
+				hidden_effect = {
+					if = {
+						limit = {
+							scope:temp_caria_trade_subject = { is_subject_of = c:PRY }
+						}
+						c:PRY = { release_subject = scope:temp_caria_trade_subject }
+					}
+				}
 				c:CIA = {
 					make_subject = {
 						type = tributary
@@ -11360,7 +11437,14 @@ diadochi_flavor.84 = { # Caria post Ipsos (NEW)
 						}
 					}
 				}
-				hidden_effect = { c:KLD.overlord = { release_subject = c:KLD } }
+				hidden_effect = {
+					if = {
+						limit = {
+							c:KLD = { is_subject_of = scope:antigonids_scope }
+						}
+						c:KLD.overlord = { release_subject = c:KLD }
+					}
+				}
 				c:KLD = {
 					trigger_event = { id = diadochi_flavor.85 }
 				}
@@ -11379,7 +11463,14 @@ diadochi_flavor.84 = { # Caria post Ipsos (NEW)
 						}
 					}
 				}
-				hidden_effect = { c:CAS.overlord = { release_subject = c:CAS } }
+				hidden_effect = {
+					if = {
+						limit = {
+							c:CAS = { is_subject_of = scope:antigonids_scope }
+						}
+						c:CAS.overlord = { release_subject = c:CAS }
+					}
+				}
 				c:CAS = {
 					trigger_event = { id = diadochi_flavor.85 }
 				}
@@ -11398,7 +11489,14 @@ diadochi_flavor.84 = { # Caria post Ipsos (NEW)
 						}
 					}
 				}
-				hidden_effect = { c:OBE.overlord = { release_subject = c:OBE } }
+				hidden_effect = {
+					if = {
+						limit = {
+							c:OBE = { is_subject_of = scope:antigonids_scope }
+						}
+						c:OBE.overlord = { release_subject = c:OBE }
+					}
+				}
 				c:OBE = {
 					trigger_event = { id = diadochi_flavor.85 }
 				}
@@ -11417,7 +11515,14 @@ diadochi_flavor.84 = { # Caria post Ipsos (NEW)
 						}
 					}
 				}
-				hidden_effect = { scope:pamphylia_country.overlord = { release_subject = scope:pamphylia_country } }
+				hidden_effect = {
+					if = {
+						limit = {
+							scope:pamphylia_country = { is_subject_of = scope:antigonids_scope }
+						}
+						scope:pamphylia_country.overlord = { release_subject = scope:pamphylia_country }
+					}
+				}
 				scope:pamphylia_country = {
 					trigger_event = { id = diadochi_flavor.85 }
 				}
@@ -11457,7 +11562,14 @@ diadochi_flavor.84 = { # Caria post Ipsos (NEW)
 						}
 					}
 					save_temporary_scope_as = temp_caria_trade_subject
-					hidden_effect = { c:PRY = { release_subject = scope:temp_caria_trade_subject } }
+					hidden_effect = {
+						if = {
+							limit = {
+								scope:temp_caria_trade_subject = { is_subject_of = c:PRY }
+							}
+							c:PRY = { release_subject = scope:temp_caria_trade_subject }
+						}
+					}
 					c:CIA = {
 						make_subject = {
 							type = vassal_tribe

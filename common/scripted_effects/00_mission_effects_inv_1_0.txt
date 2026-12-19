@@ -537,9 +537,12 @@ samnium_separate_peace_effect = {
 		}
 	}
 	c:SAM = {
-		add_treasury = {
-			value = -25
-			multiply = global_var:samnium_war_rep_var
+		if = {
+			limit = { has_global_variable = samnium_war_rep_var }
+			add_treasury = {
+				value = -25
+				multiply = global_var:samnium_war_rep_var
+			}
 		}
 		add_political_influence = -100 # not doing multiply bcs 50 pi each.... could be -200 or so
 		add_stability = -10 # just lost a war

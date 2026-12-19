@@ -144,10 +144,13 @@ cappadocia_event.1 = { # eumenes' kids start rebellion
 	option = {
 		name = cappadocia_event.1.a
 		custom_tooltip = help_from_overlord_tt
-		overlord = {
-			trigger_event = {
-				id = cappadocia_event.5
-				days = 7
+		if = {
+			limit = { is_subject = yes }
+			overlord = {
+				trigger_event = {
+					id = cappadocia_event.5
+					days = 7
+				}
 			}
 		}
 		add_country_modifier = {

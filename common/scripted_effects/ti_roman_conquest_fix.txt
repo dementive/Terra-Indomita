@@ -1,0 +1,111 @@
+﻿# Terra-Indomita: vanilla rm_gallic_exodus_effect adapted for the remapped map
+# (province 142 moved to pisae_area; use the ariminum_area the event describes).
+ti_rm_gallic_exodus_effect = {
+	custom_tooltip = rm_gallic_exodus_effect.tt
+	hidden_effect = {
+		set_variable = {
+			name = rm_gallic_exodus_pop_total
+			value = 0
+		}
+		while = {
+			limit = {
+				area:ariminum_area = {
+					any_area_province = {
+						owner = c:ROM
+						NOT = { has_variable = rm_gallic_exodus_flag }
+						province_dominant_culture_group = gallic
+					}
+				}
+			}
+			scope:rm_gallic_exodus_country = {
+				random_owned_province = {
+					limit = {
+						NOT = { has_variable = rm_gallic_exodus_flag }
+						total_population < population_cap
+					}
+					weight = {
+						modifier = {
+							factor = 5
+							has_city_status = yes
+						}
+						modifier = {
+							factor = 5
+							total_population > 9
+						}
+					}
+					set_variable = {
+						name = rm_gallic_exodus_flag
+					}
+					save_scope_as = rm_gallic_exodus_receiver
+				}
+			}
+			area:ariminum_area = {
+				random_area_province = {
+					limit = {
+						owner = c:ROM
+						NOT = { has_variable = rm_gallic_exodus_flag }
+						province_dominant_culture_group = gallic
+					}
+					set_variable = {
+						name = rm_gallic_exodus_flag
+					}
+					save_scope_as = rm_gallic_exodus_sender
+				}
+			}
+			set_variable = {
+				name = rm_gallic_exodus_pop_var
+				value = {
+					scope:rm_gallic_exodus_sender = {
+						every_pops_in_province = {
+							limit = {
+								pop_culture_group = gallic
+								NOT = { pop_type = slaves }
+							}
+							add = 1
+							max = {
+								value = scope:rm_gallic_exodus_sender.total_population
+								divide = 5
+							}
+							round = yes
+						}
+					}
+				}
+			}
+			change_variable = {
+				name = rm_gallic_exodus_pop_total			
+				add = var:rm_gallic_exodus_pop_var
+			}
+			remove_variable = rm_gallic_exodus_pop_var
+			scope:rm_gallic_exodus_sender = {
+				ordered_pops_in_province = {
+					limit = {
+						pop_culture_group = gallic
+						NOT = { pop_type = slaves }
+					}
+					order_by = pop_hapiness
+					max = {
+						value = total_population
+						divide = 5
+					}
+					check_range_bounds = no
+					move_pop = scope:rm_gallic_exodus_receiver
+				}
+			}
+		}
+		c:ROM = {
+			every_owned_province = {
+				limit = { has_variable = rm_gallic_exodus_flag }
+				remove_variable = rm_gallic_exodus_flag
+			}
+		}
+		scope:rm_gallic_exodus_country = {
+			every_owned_province = {
+				limit = { has_variable = rm_gallic_exodus_flag }
+				remove_variable = rm_gallic_exodus_flag
+			}
+			trigger_event = {
+				id = me_roman_1_roman_italia.29
+			}
+		}
+	}
+}

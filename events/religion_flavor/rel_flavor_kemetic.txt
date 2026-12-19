@@ -2479,11 +2479,14 @@ rel_flavor_kemetic.31 = {	#Tekh Festival
         current_ruler = {
         	add_popularity = 10
         }
-        scope:tekh_province = {
-        	add_province_modifier = {
-        		name = tekh_festival_mod
-        		duration = 1825
-        	}
+        if = {
+            limit = { exists = scope:tekh_province }
+            scope:tekh_province = {
+                add_province_modifier = {
+                    name = tekh_festival_mod
+                    duration = 1825
+                }
+            }
         }
     }
     option = {	#This is a silly tradition     

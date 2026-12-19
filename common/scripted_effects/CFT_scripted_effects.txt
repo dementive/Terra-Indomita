@@ -184,6 +184,14 @@ remove_1_available_perk_effect = {
 monthly_perk_distribution_effect = {
 	if = {
 		limit = {
+			exists = root
+		}
+		if = {
+			limit = {
+				root = { exists = current_ruler }
+			}
+	if = {
+		limit = {
 		    root.current_ruler.var:character_focus_experience = 100
 		}
 		root.current_ruler = {
@@ -265,6 +273,8 @@ monthly_perk_distribution_effect = {
 			        value = 1
 			    }
 			}
+		}
+	}
 		}
 	}
 }

@@ -4397,36 +4397,46 @@ me_phoenicia.202 = {
             scope:phoenicia_buyer = {
                 if = {
                     limit = {
-                        c:TYE = {
-                            has_variable = proved_worth
-                        }
-                    }   
-                    make_subject = {
-                        target = c:TYE
-                        type = tributary
+                        c:TYE = { is_subject = no }
                     }
-                }
-                else = {
-                    make_subject = {
-                        target = c:TYE
-                        type = feudatory
+                    if = {
+                        limit = {
+                            c:TYE = {
+                                has_variable = proved_worth
+                            }
+                        }
+                        make_subject = {
+                            target = c:TYE
+                            type = tributary
+                        }
+                    }
+                    else = {
+                        make_subject = {
+                            target = c:TYE
+                            type = feudatory
+                        }
                     }
                 }
                 if = {
                     limit = {
-                        c:SID = {
-                            has_variable = proved_worth
-                        }
-                    }   
-                    make_subject = {
-                        target = c:SID
-                        type = tributary
+                        c:SID = { is_subject = no }
                     }
-                }
-                else = {
-                    make_subject = {
-                        target = c:SID
-                        type = feudatory
+                    if = {
+                        limit = {
+                            c:SID = {
+                                has_variable = proved_worth
+                            }
+                        }
+                        make_subject = {
+                            target = c:SID
+                            type = tributary
+                        }
+                    }
+                    else = {
+                        make_subject = {
+                            target = c:SID
+                            type = feudatory
+                        }
                     }
                 }
             }
@@ -4439,7 +4449,7 @@ me_phoenicia.202 = {
                         scope:phoenicia_country = {
                             has_variable = proved_worth
                         }
-                    }   
+                    }
                     make_subject = {
                         target = scope:phoenicia_country
                         type = tributary
@@ -4460,7 +4470,7 @@ me_phoenicia.202 = {
                 c:SID = {
                     is_subject_of = root
                 }
-            }   
+            }
             c:SID = {
                 trigger_event = {#flip
                     id = me_phoenicia.204
@@ -4477,7 +4487,7 @@ me_phoenicia.202 = {
                 trigger_event = {#flip
                     id = me_phoenicia.204
                 }
-            }   
+            }
         }
     }
 }
@@ -4512,7 +4522,7 @@ me_phoenicia.203 = {
         add_opinion = {
             target = c:PRY
             modifier = refused_phoenicia_deal
-        }  
+        }
     }
 }
 
@@ -4538,19 +4548,24 @@ me_phoenicia.204 = {
         root.overlord = {
             if = {
                 limit = {
-                    root = {
-                        has_variable = proved_worth
-                    }
-                }   
-                make_subject = {
-                    target = root
-                    type = tributary
+                    root = { is_subject = no }
                 }
-            }
-            else = {
-                make_subject = {
-                    target = root
-                    type = feudatory
+                if = {
+                    limit = {
+                        root = {
+                            has_variable = proved_worth
+                        }
+                    }
+                    make_subject = {
+                        target = root
+                        type = tributary
+                    }
+                }
+                else = {
+                    make_subject = {
+                        target = root
+                        type = feudatory
+                    }
                 }
             }
         }

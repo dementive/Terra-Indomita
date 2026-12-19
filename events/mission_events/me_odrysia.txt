@@ -18,10 +18,15 @@ me_odrysia.1 = { #macedonian in the south
 			name = loyal_thrace
 			duration = -1
 		}
-		overlord = {
-			add_opinion = {
-				modifier = happy_thracians
-				target = root
+		if = {
+			limit = {
+				is_subject = yes
+			}
+			overlord = {
+				add_opinion = {
+					modifier = happy_thracians
+					target = root
+				}
 			}
 		}
 		every_country = {
@@ -45,10 +50,15 @@ me_odrysia.1 = { #macedonian in the south
 			name = disloyal_thrace
 			duration = -1
 		}
-		overlord = {
-			add_opinion = {
-				modifier = unhappy_thracians
-				target = root
+		if = {
+			limit = {
+				is_subject = yes
+			}
+			overlord = {
+				add_opinion = {
+					modifier = unhappy_thracians
+					target = root
+				}
 			}
 		}
 		every_country = {
@@ -106,12 +116,17 @@ me_odrysia.2 = { #becoming the northern bullwark
         ai_chance = {
             base = 5
         }
-		overlord = {
-			add_opinion = {
-				modifier = unhappy_thracians
-				target = root
+		if = {
+			limit = {
+				is_subject = yes
 			}
-		}  
+			overlord = {
+				add_opinion = {
+					modifier = unhappy_thracians
+					target = root
+				}
+			}
+		}
     }
 }
 me_odrysia.3 = { #getting married event, shamefully stolen from Argos' treea<ya
@@ -677,10 +692,15 @@ me_odrysia.12 = { #divided people
 				move_pop = p:4312
 			}
 		}
-		overlord = {
-			add_opinion = {
-				modifier = unhappy_thracians
-				target = root
+		if = {
+			limit = {
+				is_subject = yes
+			}
+			overlord = {
+				add_opinion = {
+					modifier = unhappy_thracians
+					target = root
+				}
 			}
 		}
 	}
@@ -941,9 +961,14 @@ me_odrysia_finish.3 = { #Sending Emissaries to Lysimachos
 
 	option = {
 		name = me_odrysia_finish.3.a
-		root.overlord = {
-			trigger_event =  me_odrysia_mid.3		
-		}	
+		if = {
+			limit = {
+				root = { is_subject = yes }
+			}
+			root.overlord = {
+				trigger_event =  me_odrysia_mid.3
+			}
+		}
 	}
 }
 me_odrysia_finish.6 = { #mustering the men
@@ -970,8 +995,13 @@ me_odrysia_finish.9 = { #thracian war
 	option = {	# War
 		name = me_odrysia_9_finish.a
 		custom_tooltip = me_odrysia_9_finish.att
-		root.overlord = {
-			release_subject = ROOT
+		if = {
+			limit = {
+				root = { is_subject = yes }
+			}
+			root.overlord = {
+				release_subject = ROOT
+			}
 		}
 		current_ruler = {
 			add_trait = aggressive
@@ -1205,10 +1235,15 @@ me_odrysia_finish.22 = { #lysimachids don't agree
 
 	option = {
 		name = me_odrysia_finish.22.a
-		overlord = {
-			add_opinion = {
-				modifier = unhappy_thracians
-				target = root
+		if = {
+			limit = {
+				is_subject = yes
+			}
+			overlord = {
+				add_opinion = {
+					modifier = unhappy_thracians
+					target = root
+				}
 			}
 		}
 	}
