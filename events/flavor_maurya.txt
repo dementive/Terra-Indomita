@@ -162,10 +162,15 @@ flavor_maurya.2 = {		#Jain monk Bhadrabahu becomes the high priest and starts to
             }
             save_scope_as = current_high_priest
         }    
-        scope:current_high_priest = {
-        	remove_all_offices = yes
-        	add_loyalty = loyalty_embezzler_fired
-        }         
+        if = {
+            limit = {
+                exists = scope:current_high_priest
+            }
+            scope:current_high_priest = {
+                remove_all_offices = yes
+                add_loyalty = loyalty_embezzler_fired
+            }
+        }
         scope:jain_tutor = {
         	give_office = office_high_priest_monarchy
         }        
