@@ -2,7 +2,12 @@
 	value = 0
 	scope:food_province = {
 		every_state_province = {
-			limit = { has_building = basic_settlement_infratructure_building }
+			limit = { 
+				OR = {
+					has_building = basic_settlement_infratructure_building 
+					has_building = fishing_building
+				}
+			}
 			add = 1
 		}
 	}
@@ -24,7 +29,12 @@ potential_farms_in_province_tooltip_svalue = {
 farms_in_province_svalue = {
 	value = 0
 	every_state_province = {
-		limit = { has_building = basic_settlement_infratructure_building }
+		limit = { 
+			OR = {
+				has_building = basic_settlement_infratructure_building 
+				has_building = fishing_building
+			}
+		}
 		add = 1
 	}
 }
