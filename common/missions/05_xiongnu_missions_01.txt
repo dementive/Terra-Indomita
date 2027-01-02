@@ -330,13 +330,19 @@
 
         allow = {
 			any_owned_province = {
-				count >= 5
-				has_building = basic_settlement_infratructure_building
+				count >= 3
+				OR = {
+					has_building = tribal_pastures_building
+					has_building = breeding_building
+				}
 				trade_goods = cattle
 			}
 			any_owned_province = {
-				count >= 5
-				has_building = hill_fort
+				count >= 3
+				OR = {
+					has_building = tribal_pastures_building
+					has_building = breeding_building
+				}
 				OR = {
 					trade_goods = horses
 					trade_goods = steppe_horses
