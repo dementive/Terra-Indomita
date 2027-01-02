@@ -1,0 +1,174 @@
+﻿country_decisions = {
+
+	# Decision 1: Negotiate with Peasant Uprising
+	negotiate_with_peasants = {
+		potential = {
+			has_variable = ongoing_peasant_revolt_var
+			any_owned_province = {
+				any_unit_in_province = {
+					unit_owner = c:REB
+					has_variable = peasantflag
+				}
+			}
+		}
+
+		allow = {
+			trigger_if = {
+				limit = { var:peasant_demand = 1 }
+				custom_tooltip = {
+					text = peasant_demand_1_disarm_tt
+					NOT = {
+						any_legion = {
+							unit_size > 5
+							unit_location = {
+								has_province_modifier = recent_slave_revolt
+							}
+						}
+					}
+				}
+			}
+			trigger_if = {
+				limit = { var:peasant_demand = 2 }
+				political_influence >= 25
+				treasury >= 100
+			}
+			trigger_if = {
+				limit = { var:peasant_demand = 3 }
+				treasury >= 200
+				stability >= 35
+			}
+			trigger_if = {
+				limit = { var:peasant_demand = 4 }
+				treasury >= 150
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { var:peasant_demand = 1 }
+				every_owned_province = {
+					limit = { has_province_modifier = recent_slave_revolt }
+					add_province_modifier = {
+						name = peasant_war_weariness_demobilization
+						duration = 7300
+					}
+				}
+			}
+			else_if = {
+				limit = { var:peasant_demand = 2 }
+				add_political_influence = -25
+				add_treasury = -100
+				every_owned_province = {
+					limit = { has_province_modifier = recent_slave_revolt }
+					add_province_modifier = {
+						name = regional_autonomy_granted
+						duration = 9125
+					}
+				}
+			}
+			else_if = {
+				limit = { var:peasant_demand = 3 }
+				add_treasury = -200
+				every_owned_province = {
+					limit = { has_province_modifier = recent_slave_revolt }
+					add_province_modifier = {
+						name = peasant_tax_concessions
+						duration = 5475
+					}
+				}
+			}
+			else_if = {
+				limit = { var:peasant_demand = 4 }
+				add_treasury = -150
+				every_owned_province = {
+					limit = { has_province_modifier = recent_slave_revolt }
+					add_province_modifier = {
+						name = peasant_grain_dole
+						duration = 3650
+					}
+				}
+			}
+
+			hidden_effect = {
+				every_owned_province = {
+					limit = { controller = c:REB }
+					set_controller = root
+				}
+				every_owned_province = {
+					every_unit_in_province = {
+						limit = {
+							unit_owner = c:REB
+							has_variable = peasantflag
+						}
+						every_sub_unit = {
+							owning_unit.unit_location = {
+								create_state_pop = freemen
+							}
+							destroy_subunit = yes
+						}
+					}
+				}
+				remove_variable = ongoing_peasant_revolt_var
+				remove_variable = peasant_demand
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	# Decision 2: Negotiate Manumission & Land Settlement with Slaves
+	negotiate_with_slaves = {
+		potential = {
+			has_country_modifier = ongoing_slave_revolt
+			any_owned_province = {
+				any_unit_in_province = {
+					unit_owner = c:REB
+					has_variable = slaveflag
+				}
+			}
+		}
+
+		allow = {
+			treasury >= 250
+			political_influence >= 30
+			stability >= 30
+		}
+
+		effect = {
+			add_treasury = -250
+			add_political_influence = -30
+			add_stability = -10
+			add_country_modifier = {
+				name = "slave_revolt_succesful"
+				duration = 5475
+			}
+			remove_country_modifier = ongoing_slave_revolt
+			hidden_effect = {
+				every_owned_province = {
+					limit = { controller = c:REB }
+					set_controller = owner
+				}
+				every_owned_province = {
+					every_unit_in_province = {
+						limit = {
+							unit_owner = c:REB
+							has_variable = slaveflag
+						}
+						every_sub_unit = {
+							owning_unit.unit_location = {
+								create_state_pop = freemen
+							}
+							destroy_subunit = yes
+						}
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+}

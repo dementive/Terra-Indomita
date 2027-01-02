@@ -93,6 +93,7 @@
 			desert_combat_bonus = 0.1
 			plains_combat_bonus = 0.1		
 		}
+		icon = north_african_tribal_path_5
 		enable_tactic = hit_and_run_tactics
 		requires = {nubian_path_10}
 	}
@@ -193,13 +194,14 @@
 		requires = { nubian_path_4 }
 	}
 	nubian_path_end = {# legacy of Aspelta
-		modifier = { 
+		modifier = {  
 			fortress_building_cost = -0.1
 			fort_limit = 1
 		} 
 		on_activate = {
 			add_3_free_province_investments = yes
 		}
+		icon = north_african_naval_path_6
 		requires = {nubian_path_1 nubian_path_6}
 	}
 
@@ -231,18 +233,16 @@
 
 	}
 	nubian_path_egyptian = { #egyptian influence
-		modifier = {
-			build_cost = -0.025
-		}
 		on_activate = {
 			add_2_free_province_investments = yes
 			add_innovation = 2
 		}
+		icon = levantine_egyptian_path_7
 		requires = {nubian_path_2}
 	}
 	nubian_path_egyptian_2 = { #kemetic pantheon
 		modifier = {
-			build_cost = -0.025
+			land_morale_modifier = 0.05
 		}
 		on_activate = {
 			set_country_religion = egyptian_pantheon
@@ -256,6 +256,8 @@
 			ruler_popularity_gain = 0.03
 			diplomatic_reputation = 1
 		}
+		icon = levantine_egyptian_path_5
+
 		requires = {nubian_path_egyptian_2}
 	}
 
@@ -401,11 +403,10 @@
 
 	nubian_path_8 = { ###
 		modifier = { 
-			tetrere_offensive = 0.1
-			tetrere_defensive = 0.1
+			trireme_offensive = 0.05
 			coastal_terrain_combat_bonus = 0.1
 		} 
-		icon = levantine_egyptian_path_5
+		icon = north_african_naval_path_7
 		requires = { nubian_path_9 }
 
 	}
@@ -418,7 +419,7 @@
 			global_ship_recruit_speed = 0.2
 			naval_range = 0.15
 		} 
-		icon = north_african_naval_path_7
+		icon = north_african_naval_path_1
 		requires = { nubian_path_8 }
 
 	}
