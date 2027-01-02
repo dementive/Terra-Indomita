@@ -8,8 +8,8 @@
 	}
 	republican_land_reform_1 = { #protect inheritance
 		modifier = {
-			global_freemen_desired_pop_ratio = 0.1
 			global_freemen_happyness = 0.04
+			global_freemen_desired_pop_ratio = 0.1
 		}
 		allow= {
 			not = {
@@ -29,7 +29,8 @@
 		modifier = {
 			global_migration_speed = 1.5
 			global_pop_promotion_speed = 6
-			global_freemen_desired_pop_ratio = 0.1
+			global_freemen_desired_pop_ratio = 0.2
+			global_freemen_city_desired_pop_ratio = -0.2
 		}
 	}
 	republican_land_reform_3 = {#noble slave estates
@@ -42,30 +43,35 @@
 			global_nobles_happyness = 0.06
 			global_slaves_desired_pop_ratio = 0.1
 			holding_income_modifier = 0.2
+			global_freemen_desired_pop_ratio = -0.25
+			global_freemen_city_desired_pop_ratio = 0.4
 		}
 	}
 	republican_land_reform_4 = {
 		allow = {
 			civic_tech >= 11
-		#	has_variable = land_reform
 		}
 		modifier = {
 			global_migration_speed = 2
 			global_freemen_desired_pop_ratio = 0.2
-			global_freemen_city_desired_pop_ratio = -0.1
+			global_freemen_city_desired_pop_ratio = -0.2
 			global_nobles_happyness = -0.08
 		}
 	}
 	republican_land_reform_5 = {
 		modifier = {
-			global_freemen_desired_pop_ratio = 0.2
+			global_freemen_desired_pop_ratio = 0.33
 			global_freemen_city_desired_pop_ratio = -0.2
+			global_citizen_city_desired_pop_ratio = 0.1
 			happiness_for_same_culture_modifier = 0.04
 			global_nobles_happyness = -0.04
 		}
 		allow = {
 			civic_tech >= 12
 			has_law = republican_land_reform_4
+			not = {
+				has_law = slave_law_2
+			}
 		}
 	}
 }
@@ -143,7 +149,7 @@ republican_land_reforms_rom = { # Land Reforms
 		modifier = {
 			global_migration_speed = 1.5
 			global_pop_promotion_speed = 6
-			global_freemen_desired_pop_ratio = 0.1
+			army_maintenance_cost = -0.1
 		}
 	}
 	land_law_3_rom = { #slave_latifundia
@@ -154,18 +160,21 @@ republican_land_reforms_rom = { # Land Reforms
 			rank >= regional_power
 		}
 		modifier = {
-			monthly_corruption = 0.05
+			monthly_corruption = 0.02
 			global_nobles_happyness = 0.08
-			global_slaves_desired_pop_ratio = 0.1
-			global_goods_from_slaves = -2
-			global_tax_modifier = 0.2
+			global_slaves_desired_pop_ratio = 0.05
+			global_goods_from_slaves = -1
+			global_freemen_desired_pop_ratio = -0.25
+			global_freemen_city_desired_pop_ratio = 0.3
 		}
 	}
 	lex_sempronia_agraria = {#lex_agraria
 	
 		modifier = {
 			global_freemen_desired_pop_ratio = 0.25
+			global_freemen_city_desired_pop_ratio = -0.2
 			global_migration_speed = 2
+			global_nobles_happyness = -0.04
 		}
 
 		allow = {
@@ -185,11 +194,10 @@ republican_land_reforms_rom = { # Land Reforms
 		#	}
 		#}
 		modifier = {
-			global_freemen_desired_pop_ratio = 0.33
-			global_freemen_city_desired_pop_ratio = -0.25
-			global_freemen_desired_pop_ratio = 0.3
+			global_freemen_desired_pop_ratio = 0.25
 			global_freemen_city_desired_pop_ratio = -0.2
-
+			happiness_for_same_culture_modifier = 0.04
+			global_nobles_happyness = -0.04
 		}
 	}
 }
@@ -200,9 +208,7 @@ monarchy_economic_law = {
 	}
 	land_tithe = { #protect inheritance
 		modifier = {
-			global_freemen_desired_pop_ratio = 0.1
 			global_freemen_happyness = 0.04
-			global_freemen_city_desired_pop_ratio = -0.1
 		}
 		allow = {
 			not = {
@@ -229,6 +235,8 @@ monarchy_economic_law = {
 		modifier = {
 			global_nobles_happyness = 0.06
 			global_slaves_desired_pop_ratio = 0.15
+			global_freemen_desired_pop_ratio = -0.25
+			global_freemen_city_desired_pop_ratio = 0.2
 			holding_income_modifier = 0.2
 		}
 		allow = {invention = global_goods_from_slaves_inv}

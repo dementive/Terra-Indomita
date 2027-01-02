@@ -10,16 +10,18 @@ slave_revolts.1 = {
 	
 	trigger = {
 		has_owner = yes
-		num_of_slaves >= 25
 		is_capital = no
 		current_date > 462.1.1
-		slaves_happiness <= 0.1 #Less than 10% Happiness
-		num_of_slaves >= slave_revolt_svalue #Ratio of slaves and minimum size
-		NOT = { has_province_modifier = recent_slave_revolt } #Safe for a bit
+		any_pops_in_province = {
+			pop_type = slaves
+			pop_hapiness <= 0.1
+			count >= 25
+		}
+		NOT = { has_province_modifier = recent_slave_revolt }
 		owner = {
-			NOT = { has_country_modifier = slave_revolt_succesful } #protected
-			NOT = { has_country_modifier = ongoing_slave_revolt } #only one snowball at a time
-			NOT = { has_variable = slave_moratorium } # Protected
+			NOT = { has_country_modifier = slave_revolt_succesful }
+			NOT = { has_country_modifier = ongoing_slave_revolt }
+			NOT = { has_variable = slave_moratorium }
 		}
 	}
 	
@@ -36,7 +38,7 @@ slave_revolts.1 = {
 	immediate = {
 		owner = {
 			add_country_modifier = {
-				name = "ongoing_slave_revolt" #Inspires other slaves
+				name = "ongoing_slave_revolt"
 				duration = 3650
 			}
 			set_variable = {
@@ -46,9 +48,9 @@ slave_revolts.1 = {
 		}
 		random_pops_in_province = {
 			limit = { pop_type = slaves }
-			set_pop_type = freemen #You don't join but we do set you free!
+			set_pop_type = freemen
 		}
-		c:REB = { #This is our snowball
+		c:REB = {
 			create_unit = {
 				location = ROOT
 			}
@@ -59,15 +61,37 @@ slave_revolts.1 = {
 				}
 				set_variable = slaveflag
 				hidden_effect = {
-					while = { #One light infantry per slave.
+					while = {
 						limit = {
 							unit_location = {
-								num_of_slaves >= 1
+								any_pops_in_province = {
+									OR = {
+										pop_type = slaves
+										AND = {
+											OR = {
+												pop_type = freemen
+												pop_type = tribesmen
+											}
+											pop_hapiness < 0.25
+										}
+									}
+								}
 							}
 						}
 						unit_location = {
 							random_pops_in_province = {
-								limit = { pop_type = slaves }
+								limit = {
+									OR = {
+										pop_type = slaves
+										AND = {
+											OR = {
+												pop_type = freemen
+												pop_type = tribesmen
+											}
+											pop_hapiness < 0.25
+										}
+									}
+								}
 								kill_pop = yes
 							}
 							owner = {
@@ -97,7 +121,7 @@ slave_revolts.1 = {
 		name = "slave_revolts.1.a"
 		custom_tooltip = slave_revolts.1.a.tt
 		add_province_modifier = {
-			name = recent_slave_revolt #Blocks for this province
+			name = recent_slave_revolt
 			duration = 3650
 		}
 	}
@@ -109,15 +133,26 @@ slave_revolts.2 = {
 	title = "slave_revolts.2.t"
 	desc = "slave_revolts.2.desc"
 	picture = revolt
-	
 	goto_location = root
 	
 	trigger = {
-		num_of_slaves >= 1 #No slaves can join if there are no slaves
-		NOT = { has_province_modifier = recent_slave_revolt } #Let us spare the same place from being hit twice in short time.
+		any_pops_in_province = {
+			OR = {
+				pop_type = slaves
+				AND = {
+					OR = {
+						pop_type = freemen
+						pop_type = tribesmen
+					}
+					pop_hapiness < 0.25
+				}
+			}
+		}
+		NOT = { has_province_modifier = recent_slave_revolt }
 		is_capital = no
-		any_unit_in_province = { #Snowball was here
+		any_unit_in_province = {
 			unit_owner = c:REB
+			has_variable = slaveflag
 		}
 	}
 	
@@ -130,7 +165,7 @@ slave_revolts.2 = {
 			}
 			owner = {
 				add_country_modifier = {
-					name = "ongoing_slave_revolt" #Inspires other slaves
+					name = "ongoing_slave_revolt"
 					duration = 3650
 				}
 			}
@@ -158,25 +193,47 @@ slave_revolts.2 = {
 		}
 		custom_tooltip = slave_army_growth_tooltip
 		hidden_effect = {
-			
 			random_pops_in_province = {
 				limit = { pop_type = slaves }
-				set_pop_type = freemen #You don't join but we do set you free!
+				set_pop_type = freemen
 			}
 			random_unit_in_province = {
 				limit = {
 					unit_owner = c:REB
+					has_variable = slaveflag
 				}
 				save_scope_as = rebel_army
 				while = {
 					limit = {
 						unit_location = {
-							num_of_slaves >= 1
+							any_pops_in_province = {
+								OR = {
+									pop_type = slaves
+									AND = {
+										OR = {
+											pop_type = freemen
+											pop_type = tribesmen
+										}
+										pop_hapiness < 0.25
+									}
+								}
+							}
 						}
 					}
 					unit_location = {
 						random_pops_in_province = {
-							limit = { pop_type = slaves }
+							limit = {
+								OR = {
+									pop_type = slaves
+									AND = {
+										OR = {
+											pop_type = freemen
+											pop_type = tribesmen
+										}
+										pop_hapiness < 0.25
+									}
+								}
+							}
 							kill_pop = yes
 						}
 						owner = {
@@ -195,37 +252,36 @@ slave_revolts.2 = {
 							}
 						}
 					}
-					add_subunit = light_infantry #Now we add to the army
+					add_subunit = light_infantry
 				}
 			}
 		}
 	}
 	
-	#Reaction:
 	option = {
-		name = "slave_revolts.2.a" #We do not negotiate with slaves!
-		ai_chance = { #AI should play this very safe.
+		name = "slave_revolts.2.a"
+		ai_chance = {
 			factor = 1
 			modifier = {
 				factor = 2
-				scope:rebel_army = {
-					unit_size < 15
-				}
+				scope:rebel_army = { unit_size < 15 }
 			}
 			modifier = {
 				factor = 0
-				scope:rebel_army = {
-					unit_size >= 15
-				}
+				scope:rebel_army = { unit_size >= 15 }
 			}
 		}
 		add_province_modifier = {
 			name = recent_slave_revolt
 			duration = 3650
 		}
-		ordered_pops_in_province = { #Slaves kill masters
+		ordered_pops_in_province = {
 			limit = {
-				NOT = { pop_type = slaves }
+				NOR = {
+					pop_type = slaves
+					pop_type = freemen
+					pop_type = tribesmen
+				}
 			}
 			order_by = pop_hapiness
 			max = {
@@ -236,41 +292,31 @@ slave_revolts.2 = {
 		}
 		hidden_effect = {
 			random_list = {
-				80 = {
-				
-				}
-				20 = {
-					trigger_event = { id = slave_revolts.4 }
-				}
+				80 = { }
+				20 = { trigger_event = { id = slave_revolts.4 } }
 			}
 		}
 	}
 	
 	option = {
-		name = "slave_revolts.2.b" #Give in to demands
-		ai_chance = { #AI should play it safe
+		name = "slave_revolts.2.b"
+		ai_chance = {
 			factor = 1
 			modifier = {
 				factor = 2
-				scope:rebel_army = {
-					unit_size >= 15
-				}
+				scope:rebel_army = { unit_size >= 15 }
 			}
 			modifier = {
 				factor = 0
-				scope:rebel_army = {
-					unit_size < 15
-				}
+				scope:rebel_army = { unit_size < 15 }
 			}
 		}
 		owner = {
-			add_stability = -10 #Negotiation is not expected
-			add_treasury = -250 #Money to the slaves
+			add_stability = -10
+			add_treasury = -250
 			custom_tooltip = allow_slaves_to_settle
 			if = {
-				limit = {
-					has_country_modifier = ongoing_slave_revolt
-				}
+				limit = { has_country_modifier = ongoing_slave_revolt }
 				remove_country_modifier = ongoing_slave_revolt
 			}
 			hidden_effect = {
@@ -285,7 +331,7 @@ slave_revolts.2 = {
 			}
 		}
 		hidden_effect = {
-			scope:rebel_army = { #Freedom to the Slaves!
+			scope:rebel_army = {
 				every_sub_unit = {
 					owning_unit.unit_location = {
 						owner = {
@@ -293,14 +339,8 @@ slave_revolts.2 = {
 								limit = { is_in_region = owner.capital_scope }
 								create_state_pop = freemen									
 								weight = {
-									modifier = {
-										factor = 10
-										is_capital = yes
-									}
-									modifier = {
-										factor = 5
-										total_population > 10
-									}
+									modifier = { factor = 10 is_capital = yes }
+									modifier = { factor = 5 total_population > 10 }
 								}
 							}
 						}
@@ -312,7 +352,6 @@ slave_revolts.2 = {
 	}
 }
 
-
 #Slaves defeated
 slave_revolts.3 = {
 	type = country_event
@@ -320,12 +359,12 @@ slave_revolts.3 = {
 	desc = slave_revolts.3.desc
 	picture = crucifixion
 	left_portrait = current_ruler
-    right_portrait = scope:actor.commander
+	right_portrait = scope:actor.commander
 	
 	trigger = {
 		root = {
 			has_country_modifier = ongoing_slave_revolt
-        }
+		}
 		NOT = {
 			any_owned_province = {
 				any_unit_in_province = {
@@ -337,9 +376,7 @@ slave_revolts.3 = {
 	
 	immediate = {
 		if = {
-			limit = {
-				has_country_modifier = ongoing_slave_revolt
-			}
+			limit = { has_country_modifier = ongoing_slave_revolt }
 			remove_country_modifier = ongoing_slave_revolt
 		}
 		every_owned_province = {
@@ -349,7 +386,7 @@ slave_revolts.3 = {
 	}
 	
 	option = {
-		name = "slave_revolts.3.a" #Time to make an example
+		name = "slave_revolts.3.a"
 		set_variable = {
 			name = slave_moratorium
 			value = 1
@@ -363,7 +400,7 @@ slave_revolts.3 = {
 	}
 	
 	option = {
-		name = "slave_revolts.3.b" #Let us be lenient
+		name = "slave_revolts.3.b"
 		custom_tooltip = slave_revolts.3.b.tt
 		set_variable = {
 			name = slave_moratorium
@@ -383,26 +420,16 @@ slave_revolts.3 = {
 				max = 40
 			}
 			while = {
-				limit = {
-					var:slaves_defeated >= 1
-				}
+				limit = { var:slaves_defeated >= 1 }
 				change_variable = {
 					name = slaves_defeated
 					subtract = 1
 				}
 				random_owned_province = {
-					limit = {
-						this.area.region = root.capital_scope.area.region
-					}
+					limit = { this.area.region = root.capital_scope.area.region }
 					weight = {
-						modifier = {
-							factor = 10
-							is_capital = yes
-						}
-						modifier = {
-							factor = 5
-							total_population > 10
-						}
+						modifier = { factor = 10 is_capital = yes }
+						modifier = { factor = 5 total_population > 10 }
 					}
 					create_state_pop = slaves
 				}
@@ -412,23 +439,20 @@ slave_revolts.3 = {
 	}
 }
 
-
-
 #Charismatic Slave revolt leader
 slave_revolts.4 = {
 	type = province_event
 	title = "slave_revolts.4.t"
 	desc = "slave_revolts.4.desc"
 	picture = gladiators
-	
 	left_portrait = scope:spartacus_character
-	
 	goto_location = scope:rebel_army
 	
 	trigger = {
 		total_population >= 1
-		any_unit_in_province = { #Snowball is here
+		any_unit_in_province = {
 			unit_owner = c:REB
+			has_variable = slaveflag
 			has_commander = no
 		}
 	}
@@ -450,15 +474,15 @@ slave_revolts.4 = {
 			random_unit_in_province = {
 				limit = {
 					unit_owner = c:REB
+					has_variable = slaveflag
 				}
 				save_scope_as = rebel_army
 			}
 		}
 	}
 	
-	#Reaction:
 	option = {
-		name = "slave_revolts.4.a" #We do not negotiate with slaves!
+		name = "slave_revolts.4.a"
 		hidden_effect = {
 			scope:spartacus_character = {
 				move_country = REB
@@ -471,22 +495,32 @@ slave_revolts.4 = {
 	}
 }
 
-
 #Slave revolt reaches capital
 slave_revolts.5 = {
 	type = province_event
 	title = "slave_revolts.5.t"
 	desc = "slave_revolts.5.desc"
 	picture = looting
-	
 	goto_location = scope:rebel_army
 	
 	trigger = {
-		num_of_slaves >= 1 #No slaves can join if there are no slaves
-		NOT = { has_province_modifier = recent_slave_revolt } #Let us spare the same place from being hit twice in short time.
-		is_capital = yes #This just got real
-		any_unit_in_province = { #Snowball was here
+		any_pops_in_province = {
+			OR = {
+				pop_type = slaves
+				AND = {
+					OR = {
+						pop_type = freemen
+						pop_type = tribesmen
+					}
+					pop_hapiness < 0.25
+				}
+			}
+		}
+		NOT = { has_province_modifier = recent_slave_revolt }
+		is_capital = yes
+		any_unit_in_province = {
 			unit_owner = c:REB
+			has_variable = slaveflag
 		}
 	}
 	
@@ -499,7 +533,7 @@ slave_revolts.5 = {
 			}
 			owner = {
 				add_country_modifier = {
-					name = "ongoing_slave_revolt" #Inspires other slaves
+					name = "ongoing_slave_revolt"
 					duration = 3650
 				}
 			}
@@ -523,22 +557,45 @@ slave_revolts.5 = {
 		hidden_effect = {
 			random_pops_in_province = {
 				limit = { pop_type = slaves }
-				set_pop_type = freemen #You don't join but we do set you free!
+				set_pop_type = freemen
 			}
 			random_unit_in_province = {
 				limit = {
 					unit_owner = c:REB
+					has_variable = slaveflag
 				}
 				save_scope_as = rebel_army
 				while = {
 					limit = {
 						unit_location = {
-							num_of_slaves >= 1
+							any_pops_in_province = {
+								OR = {
+									pop_type = slaves
+									AND = {
+										OR = {
+											pop_type = freemen
+											pop_type = tribesmen
+										}
+										pop_hapiness < 0.25
+									}
+								}
+							}
 						}
 					}
 					unit_location = {
 						random_pops_in_province = {
-							limit = { pop_type = slaves }
+							limit = {
+								OR = {
+									pop_type = slaves
+									AND = {
+										OR = {
+											pop_type = freemen
+											pop_type = tribesmen
+										}
+										pop_hapiness < 0.25
+									}
+								}
+							}
 							kill_pop = yes
 						}
 						owner = {
@@ -557,28 +614,23 @@ slave_revolts.5 = {
 							}
 						}
 					}
-					add_subunit = light_infantry #Now we add to the army
+					add_subunit = light_infantry
 				}
 			}
 		}
 	}
 	
-	#Reaction:
 	option = {
-		name = "slave_revolts.5.a" #We do not negotiate with slaves!
-		ai_chance = { #AI should play this very safe.
+		name = "slave_revolts.5.a"
+		ai_chance = {
 			factor = 1
 			modifier = {
 				factor = 2
-				scope:rebel_army = {
-					unit_size < 15
-				}
+				scope:rebel_army = { unit_size < 15 }
 			}
 			modifier = {
 				factor = 0
-				scope:rebel_army = {
-					unit_size >= 15
-				}
+				scope:rebel_army = { unit_size >= 15 }
 			}
 		}
 		owner = { add_stability = -2 }
@@ -586,9 +638,13 @@ slave_revolts.5 = {
 			name = recent_slave_revolt
 			duration = 3650
 		}
-		ordered_pops_in_province = { #Slaves kill masters
+		ordered_pops_in_province = {
 			limit = {
-				NOT = { pop_type = slaves }
+				NOR = {
+					pop_type = slaves
+					pop_type = freemen
+					pop_type = tribesmen
+				}
 			}
 			order_by = pop_hapiness
 			max = {
@@ -603,30 +659,24 @@ slave_revolts.5 = {
 	}
 	
 	option = {
-		name = "slave_revolts.5.b" #Give in to demands
-		ai_chance = { #AI should play it safe
+		name = "slave_revolts.5.b"
+		ai_chance = {
 			factor = 1
 			modifier = {
 				factor = 2
-				scope:rebel_army = {
-					unit_size >= 15
-				}
+				scope:rebel_army = { unit_size >= 15 }
 			}
 			modifier = {
 				factor = 0
-				scope:rebel_army = {
-					unit_size < 15
-				}
+				scope:rebel_army = { unit_size < 15 }
 			}
 		}
 		owner = {
-			add_stability = -30 #Negotiation is not expected
-			add_treasury = -250 #Money to the slaves
+			add_stability = -30
+			add_treasury = -250
 			custom_tooltip = allow_slaves_to_settle
 			if = {
-				limit = {
-					has_country_modifier = ongoing_slave_revolt
-				}
+				limit = { has_country_modifier = ongoing_slave_revolt }
 				remove_country_modifier = ongoing_slave_revolt
 			}
 			hidden_effect = {
@@ -641,7 +691,7 @@ slave_revolts.5 = {
 			}
 		}
 		hidden_effect = {
-			scope:rebel_army = { #Freedom to the Slaves!
+			scope:rebel_army = {
 				every_sub_unit = {
 					owning_unit.unit_location = {
 						owner = {
@@ -649,14 +699,8 @@ slave_revolts.5 = {
 								limit = { is_in_region = owner.capital_scope }
 								create_state_pop = freemen									
 								weight = {
-									modifier = {
-										factor = 10
-										is_capital = yes
-									}
-									modifier = {
-										factor = 5
-										total_population > 10
-									}
+									modifier = { factor = 10 is_capital = yes }
+									modifier = { factor = 5 total_population > 10 }
 								}
 							}
 						}
@@ -667,6 +711,3 @@ slave_revolts.5 = {
 		}
 	}
 }
-
-
-

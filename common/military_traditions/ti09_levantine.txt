@@ -108,11 +108,19 @@
 		modifier = { price_found_city_cost_modifier = -0.1 }
 		allow  = {
 			country_culture_group = west_levantine
+			nor = {
+				has_variable = unlocked_military_colonies
+			}
 		}
 		enable_ability = military_colonies
+
 		icon = levantine_egyptian_path_4
 		requires = {levantine_egyptian_path_7}
 		on_activate = {
+			set_variable = {
+				name = unlocked_military_colonies
+				days = -1
+			}
 			ordered_owned_province = {
 				limit = {
 					NOT = { dominant_province_culture_group = root.culture_group }

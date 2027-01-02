@@ -5,22 +5,21 @@
 	slave_law_1_rom = { #pow's
 		modifier = {
 			enslavement_efficiency = 0.075
-			slaves_move_cost_modifier = -0.25
+			slaves_move_cost_modifier = -0.1
 			global_slaves_desired_pop_ratio = 0.05
 		}
 	}
 	slave_law_2_rom = {#slave economy
 		modifier = {
-			global_slaves_output = 0.06
-			global_slaves_desired_pop_ratio = 0.15
+			global_slaves_output = 0.1
+			global_slaves_desired_pop_ratio = 0.25
 			latifundia_building_cost = -0.1
 		}
 	}
 	slave_law_3_rom = {#slave rights
 		modifier = {
-			global_slaves_happyness = 0.06
-			global_slaves_output = -0.15
-			global_slaves_desired_pop_ratio = 0.1
+			global_slaves_happyness = 0.08
+			global_slaves_desired_pop_ratio = 0.2
 		}
 		allow = {
 			nor = {
@@ -33,9 +32,9 @@
 	}
 	lex_fufia_caninia = { #limited manumission Lex Fufia Caninia
 		modifier = {
-			global_pop_promotion_speed_modifier = 0.5
-			global_slaves_output = -0.05
-			global_slaves_desired_pop_ratio = 0.05
+			global_pop_promotion_speed_modifier = 0.25
+			global_slaves_happyness = 0.08
+			global_slaves_desired_pop_ratio = 0.1
 		}
 		allow = {
 			or = {
@@ -45,9 +44,9 @@
 	}
 	lex_aelia_sentia = {#encourage manumission
 		modifier = {
-			global_slaves_desired_pop_ratio = -0.05
 			global_pop_promotion_speed = 3
-			global_slaves_happyness = 0.06
+			global_population_happiness = 0.04
+			global_nobles_happyness = -0.04
 		}
 		allow = {
 			or = {
@@ -76,18 +75,19 @@ slave_laws = {
 	}
 	slave_law_2 = {#slave economy
 		modifier = {
-			global_slaves_output = 0.04
-			global_slaves_desired_pop_ratio = 0.15
+			global_slaves_output = 0.1
+			global_slaves_desired_pop_ratio = 0.2
+			global_slaves_happyness = -0.1
 		}
 		allow = {
 			rank >= regional_power
 		}
+
 	}
 	republican_citizen_2 = {#slave rights
 		modifier = {
 			global_slaves_happyness = 0.08
-			global_slaves_output = -0.3
-			global_slaves_desired_pop_ratio = 0.1
+			global_slaves_desired_pop_ratio = 0.2
 		}
 		allow = {
 			OR = {
@@ -99,8 +99,7 @@ slave_laws = {
 		modifier = {
 			global_pop_promotion_speed_modifier = 0.2
 			global_slaves_happyness = 0.06
-			global_slaves_output = -0.3
-			global_slaves_desired_pop_ratio = 0.05
+			global_slaves_desired_pop_ratio = 0.1
 		}
 		allow = {
 			or = {
@@ -111,9 +110,9 @@ slave_laws = {
 	slave_law_5 = {#encourage manumission
 		modifier = {
 			global_slaves_desired_pop_ratio = -0.1
-			global_pop_promotion_speed_modifier = 0.2
-			global_slaves_output = -0.3
-			global_slaves_happyness = 0.08
+			global_pop_promotion_speed = 2
+			global_population_happiness = 0.04
+			global_nobles_happyness = -0.04
 		}
 		allow = {
 			or = {
@@ -141,10 +140,11 @@ chinese_slave_laws = {
 	}
 	qin_slave = {#slave economy
 		modifier = {
-			build_cost = -0.1
-			slaves_move_cost_modifier = -0.75
-			global_unrest = 2
-			global_slaves_desired_pop_ratio = -0.1
+			global_freemen_output = 0.06
+			freemen_move_cost_modifier = -0.5
+			slaves_move_cost_modifier = -0.5
+			global_unrest = 1
+			global_slaves_desired_pop_ratio = -0.15
 		}
 		allow = {
 			rank >= regional_power
@@ -162,7 +162,6 @@ chinese_slave_laws = {
 	wang_mang_freedom = { #limited manumission
 		modifier = {
 			global_pop_promotion_speed_modifier = 1
-			global_slaves_output = -1
 			global_slaves_desired_pop_ratio = -1
 		}
 		allow = {
@@ -181,15 +180,14 @@ tribal_decentralized_laws = {
 	tribal_decentralized_laws_3 = {
 		modifier = {
 			enslavement_efficiency = 0.05
-			global_slaves_happyness = -0.08
 		}
 	}
 	tribal_decentralized_laws_1 = { # 
 		allow = {
 		}
 		modifier = {
-			global_slaves_desired_pop_ratio = -1
-			monthly_centralization = -0.05
+			global_slaves_desired_pop_ratio = -0.5
+			global_pop_promotion_speed_modifier = 0.33
 		}
 	}
 	encourage_debt_slavery = { # 
@@ -204,8 +202,8 @@ tribal_decentralized_laws = {
 			civic_tech > 8
 		}
 		modifier = {
-			global_slaves_happyness = 0.03
-			global_slaves_output = output_huge_svalue
+			global_slaves_happyness = 0.04
+			global_slaves_output = 0.15
 		}
 	}
 }

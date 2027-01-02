@@ -90,7 +90,7 @@
 		on_activate = {
 			add_innovation = 3
 		}
-		requires = { etruscan_path_1 }
+		requires = {  }
 		icon = latin_tribal_path_1
 	}
 	etruscan_path_4 = { ###League fortifications
@@ -123,7 +123,7 @@
 			archers_discipline = 0.05
 			heavy_infantry_discipline = 0.05
 		} 
-		requires = { etruscan_path_4 } 
+		requires = { latin_tribal_path_5 } 
 		icon = greek_antigonid_path_6
 	}
 	etruscan_path_2 = { #etruscan_cavalry
@@ -132,7 +132,7 @@
 			heavy_cavalry_defensive = 0.1
 		}
 		
-		requires = { etruscan_path_7 }
+		requires = { etruscan_path_4 }
 		icon = latin_support_path_7
 		
 		on_activate = {
@@ -152,7 +152,7 @@
 			discipline = 0.05
 		}
 		
-		requires = {  etruscan_path_1 }
+		requires = {  latin_tribal_path_1 }
 		icon = latin_tribal_path_5
 	}
 	etruscan_path_6 = { #circus
@@ -168,7 +168,7 @@
 			}
 
 		}
-		requires = {  latin_tribal_path_5 }
+		requires = {  etruscan_path_4 }
 		icon = celtic_britannic_path_5
 	}
 	latin_tribal_path_3 = { ###Pietas
@@ -192,10 +192,15 @@
 	etruscan_path_8 = { #etruscan boar
 		modifier = {
 			spearmen_discipline = 0.05
+			diplomatic_range_modifier = 0.1
 			
 		} 
-		requires = { latin_tribal_path_3 } 
-		icon = greek_antigonid_path_6
+		allow = {
+			has_variable = etruscan_influence
+			primary_culture = etruscan
+		}
+		requires = {  etruscan_naval_path_1 } 
+		icon = boar
 	}
 	
 
@@ -207,7 +212,7 @@
 			liburnian_discipline = 0.05
 		}
 		icon = levantine_philosophy_start_bonus
-		requires = {etruscan_path_1}
+		requires = {latin_tribal_path_1}
 		on_activate = {
 			ordered_owned_province = {	#Upgrades a port, or creates one
 				limit = {
@@ -238,6 +243,7 @@
 		allow = {
 			or = {
 				primary_culture = etruscan
+				has_variable = etruscan_influence
 			}
 		}
 		on_activate = {
@@ -279,6 +285,12 @@
 				add_building_level = port_building
 			}
 		}
+		allow = {
+			not = {
+				tag = ROM
+			}
+			exists = c:CAR
+		}
 		
 		requires = { etruscan_naval_path_2 }
 		icon = latin_support_path_1
@@ -305,7 +317,9 @@
 				}
 			}
 		}
-		
+		allow = {
+			primary_culture = etruscan
+		}
 		requires = { etruscan_naval_path_3 }
 		icon = latin_tribal_path_6
 	}
